@@ -61,7 +61,7 @@
     },
     {
         "id": "tip_6",
-        "used": false,
+        "used": true,
         "source": "docs/understanding_chat_functionality.md",
         "content": {
             "en": "In the interactive chat, F5 extracts code blocks to a patch file and F6 exports the whole session to Markdown; F7/F8 move focus between AI messages so Ctrl+Shift+S can patch any older answer, not just the last one. Memory is per-branch: switching branches gives a clean context, coming back restores the session.",
