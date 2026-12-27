@@ -59,6 +59,12 @@ Em `plans/` e `tutorial/` não há tópico no site: o link aponta para o reposit
 
 ## Passos
 
+> 💡 **Script auxiliar registrado:** [`docs/scripts/sync_docs_exec.py`](docs/scripts/sync_docs_exec.py) automatiza o diagnóstico e a cópia/atualização dos arquivos (passos 1 e 2.1–2.3), aplicando o mapeamento de sufixos e comparando contra o texto transformado por `rewrite_doc_links.py`. Rode:
+> ```bash
+> python docs/scripts/sync_docs_exec.py
+> ```
+> Em seguida, atualize `public/content/menu.json` para eventuais `ADDED_TOPICS` e execute `python .claude/skills/sync-docs/rewrite_doc_links.py` + verificações do passo 3.
+
 1. **Diagnóstico.** Monte o conjunto de tópicos de cada lado (nome sem sufixo de idioma) e compare, por tópico e por variante, conteúdo com `diff -q`:
    - tópicos presentes só na fonte (faltando no site);
    - tópicos presentes só no site;
