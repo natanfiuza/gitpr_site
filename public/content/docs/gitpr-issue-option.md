@@ -28,6 +28,10 @@ GitPR's AI can read three different "languages" depending on the flag combinatio
 * **How it works:** GitPR fetches the metadata, description, and diff of an existing pull request (pass a PR number directly, or omit it to pick from the latest 30 PRs in an interactive TUI).
 * **Why use it:** Ideal for documenting completed or open pull requests retroactively without writing to the local auto-close registry. See [issue-by-pr.md](/docs/issue-by-pr) and [gitpr.natanfiuza.dev.br/docs/issue-by-pr](https://gitpr.natanfiuza.dev.br/docs/issue-by-pr).
 
+### 🔗 Linking as a Native GitHub Sub-issue
+**Command:** `gitpr -is --parent 123 [--remove-from-projects]` — `--parent` accepts a number, `#123`, or a GitHub issue URL (including an issue in another repository).
+* **How it works:** Links the created (or transferred) issue as a native GitHub sub-issue via GraphQL (`addSubIssue`), and optionally removes it from Project boards added by repository automations. In the TUI, the sub-issue question is opt-in (`issue.sub_issue_enabled` in the project config or `GITPR_ISSUE_SUBISSUE`); `--parent` turns it on. Passing a cross-repository parent URL skips the transfer screen. See [sub-issues.md](/docs/sub-issues).
+
 ---
 
 ## 2. Authentication and the PAT Token

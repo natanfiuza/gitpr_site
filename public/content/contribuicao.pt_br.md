@@ -139,6 +139,7 @@ Obrigado a todos que já contribuíram com o GitPR CLI:
 
 ::: collaborators
 https://github.com/natanfiuza
+https://github.com/nicollasfigueredodelima
 :::
 
 > 💡 **Quer aparecer aqui?** [Contribua com o projeto →](#como-contribuir)
