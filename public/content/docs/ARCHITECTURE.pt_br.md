@@ -29,7 +29,7 @@ O objetivo principal do GitPR é eliminar trabalho repetitivo e garantir um padr
 * **📦 Transferência de Issue entre Repositórios:** Após criar uma issue com `gitpr -is`, abre opcionalmente um seletor para transferi-la para outro repositório do mesmo provedor (GitHub e GitLab), habilitado via `.gitpr/conf/gitpr.config.yml`.
 * **📌 Fechamento Automático de Issue (`--close-issue` / `--no-close-issue`):** Lembra a issue criada por `gitpr -is` e oferece adicionar `close #N` na descrição do próximo Pull Request, multi-forge, com registro auditável por repositório.
 * **🔧 Achados de Revisão como Patches (`gitpr fix`):** Transforma os achados da última revisão de código em diffs unificados revisáveis, com classificação de segurança (`safe`, `review_required`, `experimental`), dry run por padrão, lote `--all-safe`, validação `--force` e `--rollback <patch-id>`.
-* **🛰️ Revisão Remota de Pull Request (`gitpr review-pr`):** Busca e revisa um pull request aberto diretamente na forge (GitHub, GitLab, Bitbucket, Azure DevOps) sem fazer checkout da branch localmente, com `--post-comment` opcional.
+* **🛰️ Revisão Remota de Pull Request (`gitpr review-pr`):** Busca e revisa um pull request aberto diretamente na forge (GitHub, GitLab, Bitbucket) sem fazer checkout da branch localmente, com `--post-comment` opcional.
 * **🧩 Split de Commits Atômicos (`gitpr split`):** Lê mudanças não commitadas, agrupa hunks por intenção usando IA e propõe commits atômicos ordenados sem tocar nos arquivos da working tree; grava apenas com `--apply`.
 * **🚀 Release e Changelog (`gitpr release`):** Varre commits desde a seção anterior do changelog, classifica-os por Conventional Commits, sugere um bump de versão semântica, escreve a seção do `CHANGELOG.md` com resumo de IA, links de PR/commit e contribuidores, e opcionalmente publica o release na forge (`--publish`).
 * **🚦 Verificação Unificada de CI (`gitpr check`):** Consolida linter, varredura de segredos, bridges externos (Semgrep, Gitleaks, Bandit), revisão de IA opcional, risco e baseline em um comando único de pipeline de CI, emitindo artefatos **SARIF 2.1.0**, JSON ou **JUnit XML** com códigos de saída determinísticos.
@@ -480,6 +480,11 @@ Cada funcionalidade tem um guia dedicado em `docs/` (inglês canônico + `.pt_br
 * [tutorial/install-from-source.md](https://github.com/gitpr-cli/gitpr.git/blob/main/docs/tutorial/install-from-source.md) — Instalação a partir do código-fonte e desbloqueio do gate de update
 * [providers-ia.md](/docs/providers-ia?lang=pt_br) — Provedores de IA (Gemini, DeepSeek, Ollama)
 * [skill-template.md](/docs/skill-template?lang=pt_br) — Sistema de skills e templates
+* [animated-spinner.md](/docs/animated-spinner?lang=pt_br) — Spinner animado e palavras de raciocínio
+* [smart-cache.md](/docs/smart-cache?lang=pt_br) — Cache local MD5 de prompts
+* [secret-scanning.md](/docs/secret-scanning?lang=pt_br) — Ruleset de varredura de segredos embutido
+* [sast-bridges.md](/docs/sast-bridges?lang=pt_br) — Bridges SAST (Semgrep, Gitleaks, Bandit)
+* [testing-and-ci.md](/docs/testing-and-ci?lang=pt_br) — Suíte de testes e workflows de CI
 
 Tutoriais (somente em português):
 

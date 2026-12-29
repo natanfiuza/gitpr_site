@@ -9,9 +9,9 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 - **Cobertura i18n de todo texto exibido:** **28 chaves novas** (1866 → **1896**) e `__lang_version__` **v0.0.47**. Literais exibidos em `src/main.py`, `src/mcp_server.py`, `src/ui/config_app.py`, `src/ui/issue_app.py`, `src/blame_engine.py`, `sast_finding_mapper.py`, `junit_builder.py`, `bandit_bridge.py` e nos providers SCM passaram por `__()`; a chave dinâmica `__(item["status"])` saiu do blame engine (`ORIGIN`/`REFACTORING` ficam em inglês, como termos técnicos). Um guarda **AST** (`TestDisplayedTextUsesI18n` em `tests/test_i18n.py`) agora falha o build se um literal exibido escapar do i18n — **0 chaves ausentes, 0 órfãs** nos seis dicionários.
 - **Dívida de i18n anterior zerada:** as 37 chaves ausentes e a 1 órfã do relatório anterior foram corrigidas em `v0.0.46`, e `TestDocsRelativeLinks` (`tests/test_doc_links.py`) passou a validar todos os links relativos dos documentos top-level.
 - **35 ADRs consolidados em série única:** os ADRs espalhados por `docs/plans/` (17), `docs/adr/` (11) e `docs/specs/issue-autoclose/adrs/` (7) viraram `docs/adr/0001`–`0035` em ordem cronológica, H1 normalizado `# ADR-NNNN — <título>`, links re-ancorados e referências atualizadas em `CLAUDE.md`, guias nos 5 idiomas, `src/` e testes (`81a015c`).
-- **Release 1.10.0 publicada no PyPI; 1.10.1 preparada localmente:** a 1.10.0 saiu no PR #348 (`81a015c`, bump + consolidação de ADRs), o tag `v1.10.0` está alinhado em `81a015c` e o **PyPI serve 1.10.0**; a 1.10.1 foi gerada localmente (`gitpr release --version 1.10.1 --since v1.10.0`), com seção `## [1.10.1] - 2026-12-26` no `CHANGELOG.md`, artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md` e bump `1.10.1` em `src/updater.py`/`CLAUDE.md`/`GEMINI.md` **staged, sem commit nem tag** — o workflow `release.yml` só publica com o tag `v1.10.1`.
-- **Documentação nova e reescrita:** tópico novo `docs/sub-issues.*` (5 idiomas) → **54 tópicos canônicos** (270 arquivos); `docs/ARCHITECTURE.*` reescrito (486 linhas em 24/12) e refrescado (26/12) com a mesma assinatura estrutural nos 5 idiomas, `docs/mcp-integration.*`, `docs/skill-template.*` e `docs/gitpr-issue-option.*` alinhados ao código, cercas YAML fechadas em `docs/linter-regras-customizadas.*`, e `ARCHITECTURE`/`skill-template` fora de `_PARITY_EXCEPTIONS`.
-- **Versão atual:** 1.10.1 (**working tree**, staged, não commitada; o PyPI serve **1.10.0**, tag `v1.10.0` em `81a015c`, PR #348); ⚠️ `v1.10.1` ainda sem tag
+- **Release 1.10.0 e 1.10.1 publicadas no PyPI:** a 1.10.0 saiu no PR #348 (`81a015c`, bump + consolidação de ADRs), com o tag `v1.10.0` alinhado em `81a015c`; a 1.10.1 foi gerada localmente (`gitpr release --version 1.10.1 --since v1.10.0`), com seção `## [1.10.1] - 2026-12-26` no `CHANGELOG.md`, artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md` e bump `1.10.1` em `src/updater.py`/`CLAUDE.md`/`GEMINI.md`, e **fechou o ciclo:** bump `9132bf5` ("chore: bump version to 1.10.1"), merge do PR #358 (`fb8f1cc`), tag `v1.10.1` em `fb8f1cc` e **PyPI serve 1.10.1** (workflow `release.yml`).
+- **Documentação nova e reescrita:** tópico novo [docs/sub-issues](/docs/sub-issues?lang=pt_br) (5 idiomas) → **59 tópicos canônicos** (295 arquivos), agora com **5 tópicos novos em 27/12** (`animated-spinner`, `sast-bridges`, `secret-scanning`, `smart-cache`, `testing-and-ci`, 5 arquivos cada); [docs/ARCHITECTURE](/docs/ARCHITECTURE?lang=pt_br) reescrito (486 linhas em 24/12) e refrescado (26/12) com a mesma assinatura estrutural nos 5 idiomas, [docs/mcp-integration](/docs/mcp-integration?lang=pt_br), [docs/skill-template](/docs/skill-template?lang=pt_br) e [docs/gitpr-issue-option](/docs/gitpr-issue-option?lang=pt_br) alinhados ao código, cercas YAML fechadas em [docs/linter-regras-customizadas](/docs/linter-regras-customizadas?lang=pt_br), e `ARCHITECTURE`/`skill-template` fora de `_PARITY_EXCEPTIONS`. Em **28/12**, [docs/review-pr](/docs/review-pr?lang=pt_br) foi reescrito nos 5 idiomas (372 linhas cada; paridade 29 headings / 106 linhas de tabela / 11 bullets / 9 blocos de código) e os docs vizinhos (`risk-scoring.*`, `ARCHITECTURE.*`, `baseline-suppressions.*`, `testing-and-ci.*`, `README.*`) foram corrigidos contra o código.
+- **Versão atual:** 1.10.1 (**publicada no PyPI**, bump `9132bf5`, PR #358, tag `v1.10.1` em `fb8f1cc`; a 1.10.0 saiu no PR #348, tag `v1.10.0` em `81a015c`)
 - **Versão dos dicionários de idioma:** v0.0.47 (subiu de v0.0.44 → v0.0.45 → v0.0.46 → v0.0.47 nesta janela)
 - **Versão dos scripts de hook:** v0.0.4 (inalterada)
 - **Publicação:** PyPI (`pip install gitpr-cli`) — canal binário removido
@@ -25,7 +25,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 ## **🏗️ Arquitetura e Bibliotecas Base**
 
 * **Linguagem:** Python >= 3.10
-* **CLI Framework:** Click (para comandos, flags e formatação de terminal) — **16 subcomandos** (`badge`, `baseline`, `check`, `config`, `demo`, `explain`, `fix`, `mentor`, `metrics`, `policy`, `release`, `review-pr`, `risk`, `seed`, `split`, `tests`). Quatro deles são **grupos**: `baseline` (6 subcomandos), `metrics` (8), `policy` (7) e `tests` (1). **37 opções Click na raiz** 🆕 — entraram `--parent` (aceita número, `#N` ou URL) e `--remove-from-projects`, ambos ao lado de `-is`.
+* **CLI Framework:** Click (para comandos, flags e formatação de terminal) — **16 subcomandos** ([`badge`](/docs/badge?lang=pt_br), [`baseline`](/docs/baseline-suppressions?lang=pt_br), [`check`](/docs/check-ci?lang=pt_br), [`config`](/docs/config-tui?lang=pt_br), [`demo`](/docs/demo?lang=pt_br), [`explain`](/docs/explain-pr?lang=pt_br), [`fix`](/docs/fix-command?lang=pt_br), [`mentor`](/docs/mentor-mode?lang=pt_br), [`metrics`](/docs/metricas-telemetria?lang=pt_br), [`policy`](/docs/policy-packs?lang=pt_br), [`release`](/docs/release-notes?lang=pt_br), [`review-pr`](/docs/review-pr?lang=pt_br), [`risk`](/docs/risk-scoring?lang=pt_br), [`seed`](/docs/install-wizard?lang=pt_br), [`split`](/docs/split-command?lang=pt_br), [`tests`](/docs/tests-generate?lang=pt_br)). Quatro deles são **grupos**: `baseline` (6 subcomandos), `metrics` (8), `policy` (7) e `tests` (1). **37 opções Click na raiz** 🆕 — entraram `--parent` (aceita número, `#N` ou URL) e `--remove-from-projects`, ambos ao lado de `-is`.
 * **UI/Terminal:** Textual — TUI para chat interativo, edição de issues, help screen, dashboard de métricas, PR Publisher, **CommitApp** (`src/ui/commit_app.py`, 220 linhas), erros do linter (`LinterApp`), configuração (`ConfigApp`), modal `NoticeScreen`, o tour do `gitpr demo` (`src/ui/demo/`), o assistente de migração do ledger (`src/ui/metrics_migration_app.py`), o `PrBaseApp` (`src/ui/pr_base_app.py`), o seletor de PRs `PrPickerApp` (`src/ui/pr_picker_app.py`) e a modal de transferência de issue `TransferIssueScreen` (`src/ui/transfer_issue_screen.py`). A `MetricsApp` mantém as abas **Events** e **Charts & Trends** com bindings `1`/`2`. 🆕 A `ConfigApp` ganhou o botão **📚 Documentation** por campo (`#docopen_<key>` + URL `#docurl_<key>`) e a `IssueApp` ganhou o switch `#create_sub_issue` e o campo `#parent_issue`.
 * **Arquitetura em Camadas:** `src/domain/` (regra pura, sem I/O) + `src/application/use_cases/` (orquestração, **15 casos de uso**) + apresentação (CLI/TUI). **9 pacotes de domínio**: `baseline`, `check`, `finding`, `linter`, `mentor`, `policy`, `pr`, `risk`, `tests_generation`. Fora do domínio: `src/issue_autoclose/`, `src/project_config.py`, `src/scm_settings.py` e `src/ascii_chart.py`.
 * **Extensão de Editor:** `extensions/vscode/` — cliente TypeScript fino do MCP para **VS Code e Cursor** (Node.js 20+, `@modelcontextprotocol/sdk`, VSIX). Não contém regra de negócio. 🆕 A localização passou de quatro para **cinco bundles** (`package.nls.*` e `l10n/bundle.l10n.*`): `en`, `pt-br`, `es`, `fr` e **`pt-pt`**. A publicação nos marketplaces continua desacoplada da release do pacote.
@@ -78,6 +78,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Carregamento de `.env` Resiliente:** `load_dotenv()` em `core.py`, `i18n.py` e `spinner.py` roda dentro de `try/except`.
 * **Falha de Git ≠ Diff Vazio:** `diff_text is None` encerra com código 1; diff vazio de verdade sai **0**; no `--hook` o caminho é fail-open.
 * **Subprocessos Blindados:** `stdin=subprocess.DEVNULL` + `encoding='utf-8'`/`errors='replace'` em todos os `subprocess.run`; verificação de conexão via socket antes de operações de rede.
+* **Documentação:** [docs/ARCHITECTURE](/docs/ARCHITECTURE?lang=pt_br)
 
 ### **2. Sistema de Plugins Global (`src/plugins.py`)**
 
@@ -88,6 +89,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Comando `--plugins`:** Lista todos os plugins globais instalados com tipos e paths.
 * **Documentação Multilíngue:** `docs/plugins-system.md` em 5 idiomas.
 * **Relação com os Policy Packs:** o pack é uma **terceira** camada de regras — plugins são da máquina, o `.gitpr.linter.yml` é do projeto e o pack é versionado e commitado.
+* **Documentação:** [docs/plugins-system](/docs/plugins-system?lang=pt_br)
 
 ### **3. Interface CLI e Setup (`src/main.py` e `src/config.py`)**
 
@@ -116,6 +118,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Camada de escrita do `.env`:** `read_env_file_values()` lê **só o arquivo** via `dotenv_values`; `save_config_values()` com `set_key`; `remove_config_value()` com `unset_key`.
 * **Portão de Baseline no Fluxo:** `main.py` resolve o gate de baseline antes de lint, review, full review, auditoria de arquivo, review remoto e risk.
 * **Publicação Direta Refatorada:** `_publish_pr_directly` (`--no-edit`) delega ao **`publish_pull_request_use_case`** e devolve se a forge criou o PR.
+* **Documentação:** [docs/readme](/docs/readme?lang=pt_br)
 
 ### **4. PR Publisher TUI (`src/ui/pr_publish_app.py` e `src/ui/pr_publish_help.py`)**
 
@@ -130,10 +133,12 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Fluxo de Auto-Commit:** Linter → mensagem IA → confirma → commita → push → publica PR.
 * **Modal de Progresso no Merge:** `CommitProgressScreen` com `title` opcional e `mark_finished(show_close=False)`; sucesso exibe `✅ PR #N merged successfully!`, conflito e erro inesperado passam pelo `_on_merge_failure`.
 * **Tratamento de PR Existente / Auto-Upstream / Merge Flow** — inalterados (`GITPR_AUTO_MERGE`).
+* **Documentação:** [docs/pull-request-publication](/docs/pull-request-publication?lang=pt_br)
 
 ### **5. Módulo de API do GitHub (`src/github_api.py`)**
 
 * **Shim Deprecado:** `create_pull_request()`, `update_pull_request()`, `merge_pull_request()` e demais funções delegam a `src/infrastructure/scm/github_provider.py`; emite `DeprecationWarning` e mantém as tuplas legadas `(ok, data, status)` — nenhum código novo pode importá-lo.
+* **Documentação:** [docs/scm-multiforge](/docs/scm-multiforge?lang=pt_br)
 
 ### **6. Motor de Análise Estática / Linter (`src/linter_engine.py`)**
 
@@ -148,6 +153,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **`skip_external`:** `parse_diff_and_lint(..., skip_external=True)` no fluxo remoto.
 * **Relatório Consolidado:** `generate_linter_report_content()` consolida erros regex + externos em `.gitpr/reports/linter/` — gerado apenas quando há violações.
 * **Baseline-aware:** os alertas são anotados com o status do baseline antes de virarem relatório.
+* **Documentação:** [docs/github-ci-linter](/docs/github-ci-linter?lang=pt_br)
 
 ### **7. Segurança e Autenticação (`src/security.py`, `src/scm_settings.py`, `src/tui_issue.py`)**
 
@@ -158,6 +164,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Segredos na TUI de Configuração:** Campos `KIND_SECRET` são editados mascarados, **nunca** exibem o valor em claro e são cifrados com Fernet antes de gravar.
 * **Varredura de Segredos no Fluxo:** O linter — que roda no pre-commit hook — é um portão de credenciais com regras idênticas em toda máquina.
 * **Mascaramento na CI:** `src/infrastructure/ci/masking.py` remove chaves privadas, AWS access key ID/secret, tokens GitHub, Google, OpenAI, Slack, `Bearer`, basic-auth em URL e atribuições genéricas de senha **antes** de o artefato ser serializado. A extensão tem um espelho em TypeScript (`masking.ts`).
+* **Documentação:** [docs/github-pat-integration](/docs/github-pat-integration?lang=pt_br)
 
 ### **8. Auto-Updater (`src/updater.py`)**
 
@@ -170,9 +177,10 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Portão Obrigatório (`enforce_update_required()`):** Devolve `True` (após imprimir as duas versões e o comando pip) quando a versão publicada é mais nova; `False` quando está atualizado, quando a versão remota é **desconhecida (offline)** ou quando a checagem está desligada.
 * **Semântica Estrita do Escape:** `GITPR_SKIP_UPDATE_CHECK` é parseado contra `_SKIP_TRUTHY_VALUES` (`1`, `true`, `yes`, `on`, `y`), decisão formalizada na [ADR-0034](docs/adr/0034-strict-boolean-update-check-migration.md), e `tests/unit/test_auto_update_docs_parity.py` trava o aviso nos cinco idiomas.
 * **`check_and_update()`:** Só consulta e **informa**, nunca instala.
-* **Versionamento Centralizado:** `__version__` (**1.10.1**, no working tree staged — o último commit `c0cce58` traz 1.10.0 e a 1.10.0 está publicada no PyPI), `__lang_version__` (**v0.0.47**), `__scripts_version__` (**v0.0.4**), `SMART_EXCLUDES_VERSION`, `THINKING_WORDS_VERSION`, `LINTER_PRESETS_VERSION`. O SSOT do pacote é contrato explícito ([ADR-0019](docs/adr/0019-canonical-package-version-ssot.md)).
-* **✅ Estado do release — 1.10.0 publicada; 1.10.1 preparada localmente:** o PyPI serve **1.10.0**; o `CHANGELOG.md` tem `## [1.10.1] - 2026-12-26` (novo, gerado por `gitpr release --version 1.10.1 --since v1.10.0`, com artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md`) e `## [1.10.0] - 2026-12-20` (`7e6697e`). O tag `v1.10.0` está alinhado em `81a015c` (bump 1.10.0 + consolidação de ADRs, PR #348); `v1.9.0` segue em `3bb8ec6` e `v1.8.0` em `6cc0508`. O bump 1.10.1 (`src/updater.py`, `CLAUDE.md`, `GEMINI.md`) está **staged, sem commit nem tag `v1.10.1`** — a publicação depende de commit + push do tag. ⚠️ O tag `v1.7.0` continua apontando para `b2688c4` (pré-bump, `__version__` 1.6.0) — pendência herdada, ainda aberta.
-* **✅ Consistência do SSOT restaurada:** `CLAUDE.md` e `GEMINI.md` foram alinhados a **1.10.0** em `81a015c` e a **1.10.1** no working tree junto com `src/updater.py`; `tests/unit/test_version_consistency.py` passa nos 5 cenários (verificação do bump 1.10.1).
+* **Versionamento Centralizado:** `__version__` (**1.10.1**, commitada em `9132bf5` e publicada no PyPI — tag `v1.10.1` em `fb8f1cc`, PR #358), `__lang_version__` (**v0.0.47**), `__scripts_version__` (**v0.0.4**), `SMART_EXCLUDES_VERSION`, `THINKING_WORDS_VERSION`, `LINTER_PRESETS_VERSION`. O SSOT do pacote é contrato explícito ([ADR-0019](docs/adr/0019-canonical-package-version-ssot.md)).
+* **✅ Estado do release — 1.10.1 publicada no PyPI:** o PyPI serve **1.10.1**; o `CHANGELOG.md` tem `## [1.10.1] - 2026-12-26` (gerado por `gitpr release --version 1.10.1 --since v1.10.0`, com artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md`) e `## [1.10.0] - 2026-12-20` (`7e6697e`). O bump 1.10.1 (`src/updater.py`, `CLAUDE.md`, `GEMINI.md`) foi commitado em `9132bf5` ("chore: bump version to 1.10.1"), mesclado no PR #358 (`fb8f1cc`, 2026-12-26) e o tag `v1.10.1` aponta para `fb8f1cc`; o tag `v1.10.0` está alinhado em `81a015c` (bump 1.10.0 + consolidação de ADRs, PR #348), `v1.9.0` segue em `3bb8ec6` e `v1.8.0` em `6cc0508`. ⚠️ O tag `v1.7.0` continua apontando para `b2688c4` (pré-bump, `__version__` 1.6.0) — pendência herdada, ainda aberta.
+* **✅ Consistência do SSOT restaurada:** `CLAUDE.md` e `GEMINI.md` foram alinhados a **1.10.0** em `81a015c` e a **1.10.1** no commit `9132bf5` junto com `src/updater.py`; `tests/unit/test_version_consistency.py` passa nos 5 cenários (verificação do bump 1.10.1).
+* **Documentação:** [docs/auto-update](/docs/auto-update?lang=pt_br)
 
 ### **9. Interface de Chat Interativo (`src/ui/chat_app.py`)**
 
@@ -182,6 +190,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Auto-Patching (F5), Atualização de Diff (F2), Exportação de Sessão (F6).**
 * **Extrator Compartilhado:** F5 e `ctrl+s` chamam `patch_extractor.extract_code_blocks()` — comportamento visível idêntico, sem lógica duplicada.
 * **Ajuda Localizada de Verdade:** `ChatHelpScreen` compõe cada linha via `__()`. Os links da ajuda passam por `doc_url()`, com o contrato `?lang=` do site (`es_es`→`es`, `fr_fr`→`fr`) — formalizado na [ADR-0030](docs/adr/0030-documentation-site-language-fallback.md).
+* **Documentação:** [docs/chat-interativo](/docs/chat-interativo?lang=pt_br)
 
 ### **10. Internacionalização — i18n (`src/i18n.py`)**
 
@@ -195,13 +204,16 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Snapshot de Ambiente (`AMBIENT_ENV_KEYS`):** `frozenset(os.environ)` capturado **imediatamente antes** do `load_dotenv()` de módulo.
 * **Cache com Indexação por Idioma:** As respostas de IA cacheadas incluem o idioma corrente no chaveamento MD5.
 * **Fonte de Tradução em Lockstep:** uma chave nova precisa existir no código, em `langs/pt_br.json` (lista mestra), nos dicts FR/ES de `scripts/sync_all_langs.py` e nos valores curados de `scripts/fix_mangled_i18n_keys.py`; o extrator usa **AST**.
+* **Documentação:** [docs/i18n_explanation](/docs/i18n_explanation?lang=pt_br)
 
 ### **11. Spinner Animado (`src/spinner.py`)**
 
 * **Braille + Thinking Words:** Thread em background durante chamadas de IA com caracteres braille e palavras de "pensamento".
-* **263 entradas por idioma:** Sincronizadas entre os 5 idiomas. `_load_thinking_words()` / `reload_thinking_words()` aceitam `force=`.
+* **264/263 entradas por idioma:** a lista em inglês (`templates/gitpr.thinking-words.md`) tem 264 palavras e as quatro traduções têm 263 (a EN traz a palavra extra `Wibbling`). `_load_thinking_words()` / `reload_thinking_words()` aceitam `force=`.
 * **O Commit TUI Não Usa o Spinner:** a TUI mostra `CommitProgressScreen` com barra animada própria, e a chamada de IA roda numa `threading.Thread` daemon. Em `--hook` o spinner clássico continua sendo o único feedback.
 * **Carregamento de `.env` Blindado:** falha de leitura não impede o spinner de iniciar.
+* **Documentado em 5 idiomas:** [docs/animated-spinner](/docs/animated-spinner?lang=pt_br) (5 arquivos), com links no README e no [docs/version-markers](/docs/version-markers?lang=pt_br) (recursos OTA).
+* **Documentação:** [docs/animated-spinner](/docs/animated-spinner?lang=pt_br)
 
 ### **12. Provedores de IA (`src/ai_providers.py`)**
 
@@ -213,6 +225,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Uma chamada por vez, com cache:** mentor e explain reusam o cache MD5 por prompt.
 * **Payload Já Parseado:** `parse_explain_payload()` e `generate_test_file` aceitam o **dict** que o provider entrega, com fallback para string JSON crua.
 * **Supressão de Stdout no Commit:** `_generate_commit_msg()` redireciona `sys.stdout` para `os.devnull` durante a chamada, restaurando no `finally`.
+* **Documentação:** [docs/providers-ia](/docs/providers-ia?lang=pt_br)
 
 ### **13. Cache Inteligente (`src/cache.py`)**
 
@@ -224,6 +237,8 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Efeito da Sanitização de Skill:** como `get_skill_context()` remove o fragmento corrompido do prompt de PR, a chave MD5 muda e respostas antigas contaminadas não são reutilizadas.
 * **`git config` Decodificado com Segurança:** as leituras de `user.name`/`user.email` usam `encoding="utf-8"` + `errors="replace"`.
 * **O Commit Reusa o Cache:** a TUI chama `generate_pr_content("commit", "commit", diff_text, provider)`, então a mesma mensagem para o mesmo diff não gera uma segunda chamada de IA.
+* **Documentado em 5 idiomas:** [docs/smart-cache](/docs/smart-cache?lang=pt_br) (5 arquivos), com links no README.
+* **Documentação:** [docs/smart-cache](/docs/smart-cache?lang=pt_br)
 
 ### **14. Motor de Issues e TUI (`src/issue_engine.py`, `src/tui_issue.py`, `src/ui/issue_app.py`, `src/ui/pr_picker_app.py`, `src/ui/transfer_issue_screen.py`)**
 
@@ -241,6 +256,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **`git remote -v` Decodificado com Segurança:** a chamada usa `encoding="utf-8"` + `errors="replace"`.
 * **Registro Provider-Agnóstico:** após uma criação bem-sucedida em qualquer forge suportada, `register_created_issue()` grava número **e provider** em `.gitpr/conf/issue.yml`. Falhas de bookkeeping são engolidas, e a primeira escrita adiciona o arquivo ao `.gitignore`.
 * **Métrica por Forge:** o evento de criação é derivado dinamicamente (`issue:<provider>_create`).
+* **Documentação:** [docs/gitpr-issue-option](/docs/gitpr-issue-option?lang=pt_br)
 
 ### **15. Arqueólogo de Código (`src/blame_engine.py`)**
 
@@ -248,6 +264,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Métricas de Blame:** Eventos via `log_blame_metric()` com profundidade e número de commits analisados.
 * **Agora também alimenta o risco:** o leitor de histórico do score (`risk_history_reader.py`) usa a mesma janela de 90 dias e classifica bugs/reverts por padrão, sem chamar IA.
 * **Alimenta a Sugestão de Revisores:** a análise de blame de um PR classifica os arquivos em `files_with_blame`/`files_without_blame`, consumidos pelo resumo da seção 27.
+* **Documentação:** [docs/blame-arqueologo](/docs/blame-arqueologo?lang=pt_br)
 
 ### **16. Servidor MCP e Invocação CLI Direta (`src/mcp_server.py`)**
 
@@ -264,6 +281,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Credencial por Repositório:** toda resolução SCM passa por `src.scm_settings`; sem token, a tool responde com o comando que conserta (`gitpr --init`).
 * **Métricas MCP:** `run_check` e `publish_pull_request` gravam linhas locais (`mcp:check`, `mcp:publish_pr`).
 * **O servidor MCP nunca é bloqueado pelo gate:** `--mcp`/`gitpr-mcp` está na lista de isenções.
+* **Documentação:** [docs/mcp-integration](/docs/mcp-integration?lang=pt_br)
 
 ### **17. Dashboard de Métricas TUI (`src/ui/metrics_app.py`)**
 
@@ -278,6 +296,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Artefatos de Exportação Destrackeados:** o `.gitignore` é a única fonte sobre `.gitpr/metrics/export/`.
 * **Documentação Sincronizada:** a aba **Charts & Trends**, o histograma de latência e a série de tokens estão descritos nos **cinco idiomas** de `docs/metricas-telemetria.*`.
 * **Testes:** `tests/test_ascii_chart.py` (**9 cenários**).
+* **Documentação:** [docs/metricas-telemetria](/docs/metricas-telemetria?lang=pt_br)
 
 ### **18. Sistema de Métricas e Telemetria (`src/metrics.py`)**
 
@@ -292,6 +311,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **🆕 Map-Reduce Documentado:** os cinco idiomas de `docs/metricas-telemetria.*` passaram a explicar o impacto de custo e latência de `GITPR_MAP_REDUCE_MAX_TOKENS` / `GITPR_MAP_REDUCE_MAX_PART_TOKENS` (e das variantes por provedor), incluindo as colunas `map_reduce`/`chunks_count`/`duration_ms`; a [ADR-0035](docs/adr/0035-map-reduce-per-provider-token-partitioning.md) referencia métricas.
 * **Exportação e Limpeza:** `gitpr metrics export` (CSV/JSON), `prune`, `purge` com confirmação interativa, `bundle`/`merge` para transportar e fundir janelas.
 * **O Commit Interativo Também Mede:** o caminho `commit` continua gravando a linha de comando com `meta` e `modules`.
+* **Documentação:** [docs/metricas-telemetria](/docs/metricas-telemetria?lang=pt_br)
 
 ### **19. Sincronização de Idiomas dos Hooks Git**
 
@@ -303,6 +323,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Skip de Merge-Source:** O `prepare-commit-msg` pula as fontes `message|merge|squash|commit`.
 * **O `prepare-commit-msg` Continua Não-Interativo:** o hook roda com `--hook`, então **nunca** abre a `CommitApp`.
 * **Os hooks rodam com `--quiet` e `--hook`, portanto nunca são bloqueados pelo gate de atualização.**
+* **Documentação:** [docs/hooks-versioning](/docs/hooks-versioning?lang=pt_br)
 
 ### **20. Bridge de Linters Externos e Assistente Interativo (`src/linter_wizard.py`, `src/ui/linter_app.py`)**
 
@@ -311,6 +332,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **TUI de Erros do Linter:** `src/ui/linter_app.py` (Textual) exibe erros críticos e warnings; em hook/quiet imprime e faz `sys.exit(1)`. `ENABLE_COMMAND_PALETTE = False`.
 * **Relatório Markdown:** Consolidado em `.gitpr/reports/linter/` apenas quando há violações.
 * **A Camada SAST é irmã, não substituta:** os bridges Semgrep/Gitleaks/Bandit alimentam o **mesmo** pipeline de relatório — e também o `gitpr check`.
+* **Documentação:** [docs/linter-regras-customizadas](/docs/linter-regras-customizadas?lang=pt_br)
 
 ### **21. SCM Multi-Forge (`src/infrastructure/scm/`)**
 
@@ -335,6 +357,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Publicação de Releases:** `provider.create_release()` usado pelo `gitpr release --publish`.
 * **Publicação de PR Compartilhada:** `src/application/use_cases/publish_pull_request.py`, usado pelo `--no-edit` e pelo tool MCP. Valida título/corpo, **exige `provider.token` apenas quando `check_remote_state=True`**, opcionalmente verifica PR existente e branch não empurrada, mascara mensagens de erro e devolve `PublishPrOutcome`.
 * **Artefatos:** Glossário + ADRs em `docs/adr/` (série única `0001`–`0035`: `0001-scm-abstraction`, `0028-per-provider-scm-settings`, `0033-per-repo-scm-provisioning-migration`); família `docs/scm-multiforge.*.md` em 5 idiomas; **11 arquivos de teste, 407 cenários** 🆕 (`test_github_provider.py` 83 com `TestParseRepoRef`, `test_scm_settings.py` 28, `test_init_wizard.py` 21, `test_factory.py` 15, 🆕 `test_github_subissues.py` **34**); a transferência é coberta na raiz por `tests/test_transfer_issue.py` (**18 cenários** 🆕) e documentada em `docs/issue-transfer.*` (5 idiomas); 🆕 as sub-issues têm `docs/sub-issues.*` (5 idiomas).
+* **Documentação:** [docs/scm-multiforge](/docs/scm-multiforge?lang=pt_br)
 
 ### **22. Subcomando `gitpr release` — Changelog / Release Notes (`src/release_engine.py`)**
 
@@ -348,9 +371,10 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Front Matter Declara o Idioma do Skill:** `src/skill_frontmatter.py` (`split_front_matter()`) lê um bloco YAML inicial com `language: <code>` (allowlist `en_us`, `pt_br`, `pt_pt`, `es_es`, `fr_fr`), **remove o bloco** antes de o corpo virar instrução de sistema e troca o idioma do i18n pelo tempo da geração.
 * **Classificador (`src/commit_classifier.py`)** e **Builder com Seções Traduzíveis (`src/changelog_builder.py`)**.
 * **Bump Semântico (`src/version_bump.py`)** e **Publicação** (`--publish`, `--draft`, `--format markdown|json`, `--force`). **6 opções no subcomando.**
-* **✅ Estado do release:** a **1.10.0 foi publicada no PyPI** e o tag `v1.10.0` está alinhado em `81a015c` (bump 1.10.0 + consolidação de ADRs, PR #348); a seção `## [1.10.0] - 2026-12-20` (`7e6697e`) segue no `CHANGELOG.md`. 🆕 A seção `## [1.10.1] - 2026-12-26` foi gerada com `python run.py release --version 1.10.1 --since v1.10.0` (Features `c0cce58`, `db0b1c3`, `07e67fb`; Fixes `e765050`, `bb7c35b`; Docs `52a1f2d`; contribuidores `@natanfiuza` e `@nicollasfigueredodelima`) e o artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md` foi escrito; o bump 1.10.1 está staged, sem commit nem tag `v1.10.1`. ⚠️ O **sumário** da seção 1.10.0 continua terminando com "The release also includes a version bump to 1.9.0" — `_summarize_batch` não recebe a versão-alvo no prompt (o sumário da 1.10.1 não foi afetado).
+* **✅ Estado do release:** as **1.10.0 e 1.10.1 foram publicadas no PyPI**; o tag `v1.10.0` está alinhado em `81a015c` (bump 1.10.0 + consolidação de ADRs, PR #348) e a seção `## [1.10.0] - 2026-12-20` (`7e6697e`) segue no `CHANGELOG.md`. 🆕 A seção `## [1.10.1] - 2026-12-26` foi gerada com `python run.py release --version 1.10.1 --since v1.10.0` (Features `c0cce58`, `db0b1c3`, `07e67fb`; Fixes `e765050`, `bb7c35b`; Docs `52a1f2d`; contribuidores `@natanfiuza` e `@nicollasfigueredodelima`) e o artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md` foi escrito; o bump 1.10.1 foi commitado em `9132bf5`, mesclado no PR #358 (`fb8f1cc`) e o tag `v1.10.1` aponta para `fb8f1cc`. ⚠️ O **sumário** da seção 1.10.0 continua terminando com "The release also includes a version bump to 1.9.0" — `_summarize_batch` não recebe a versão-alvo no prompt (o sumário da 1.10.1 não foi afetado).
 * **O subcomando passa pelo gate de atualização** quando executado num terminal interativo.
 * **Artefatos:** `docs/release-notes.*.md` em 5 idiomas, ADR e `tests/test_web_links.py`.
+* **Documentação:** [docs/release-notes](/docs/release-notes?lang=pt_br)
 
 ### **23. Subcomando `gitpr config` — TUI de Configuração**
 
@@ -380,6 +404,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Módulo de Links Leve (`src/doc_links.py`):** `doc_url()` saiu de `core.py` para a UI obter o link sem importar SDKs de IA. `DOC_LANG_PARAMS` mapeia `es_es`→`es` e `fr_fr`→`fr`.
 * **🆕 Documentação Traduzida:** as notas de seed/CI e de opt-out (`GITPR_SKIP_PROJECT_CONFIG_SEED`) chegaram às quatro variantes de `docs/config-tui.*`, com âncora cruzada validada por teste contra `pull-request-publication`.
 * **Testes:** `test_config_app.py` (**100** 🆕), `test_config_schema.py` (**59** 🆕), `test_config_validation.py` (40), `test_config_store.py` (22), `test_config_cli.py` (9) e `test_config_issue_autoclose.py` (10).
+* **Documentação:** [docs/config-tui](/docs/config-tui?lang=pt_br)
 
 ### **24. Log Geral de Uso (`src/usage_log.py`)**
 
@@ -390,6 +415,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Um Único Spawn de Git:** `git config --get-regexp '^(remote\.origin\.url|user\.name|user\.email)$'` — ~40 ms em vez de ~150 ms no Windows, em *toda* execução.
 * **Controle:** `GITPR_SHOW_LOGS` (default `"true"`); desligado em `tests/conftest.py`.
 * **Artefatos:** `docs/usage-log.*.md` em 5 idiomas; `tests/test_usage_log.py` (27 cenários).
+* **Documentação:** [docs/usage-log](/docs/usage-log?lang=pt_br)
 
 ### **25. Subcomando `gitpr fix` — Achados de Review como Patches Revisáveis (`src/fix/`)**
 
@@ -398,6 +424,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Classificação Determinística:** Recusa patch que atravesse mais de um arquivo ou hunk, toque caminho sensível, estoure o orçamento de linhas, **apague uma linha com cara de chamada**, venha marcado de baixa confiança ou falhe no `git apply --check`. O `--force` **nunca** contorna a aplicabilidade, só a classificação.
 * **Escrita Opt-In:** Dry run é o default; qualquer mutação exige `--apply` (ou frase digitada com `--force`).
 * **Testes:** 10 arquivos em `tests/fix/` (**204 cenários**) com fixtures de repositório git real.
+* **Documentação:** [docs/fix-command](/docs/fix-command?lang=pt_br)
 
 ### **26. Subcomando `gitpr review-pr` — Review de PR Remoto (`src/review/`)**
 
@@ -407,9 +434,10 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **O baseline é resolvido antes da primeira chamada de rede**, e os avisos do gate são mesclados ao relatório/comentário.
 * **`render.py` e o risco:** `compose_review_content` / `render_review_result` **antepõem** a seção `⚡ Risk Assessment` acima dos alertas do linter, quando `GITPR_RISK_INCLUDE_IN_REVIEW` está ligado.
 * **A contagem de chunks segue o provider:** `remote_pr.py::_chunk_count` resolve o gatilho por `get_map_reduce_thresholds(provider)` em vez da constante de 90k.
-* **Documentação completa nos 5 idiomas:** `docs/review-pr.md`, `.pt_br.md`, `.pt_pt.md`, `.es_es.md` e `.fr_fr.md`.
+* **Documentação completa nos 5 idiomas:** [docs/review-pr.md](/docs/review-pr?lang=en), [.pt_br.md](/docs/review-pr?lang=pt_br), [.pt_pt.md](/docs/review-pr?lang=pt_pt), [.es_es.md](/docs/review-pr?lang=es) e [.fr_fr.md](/docs/review-pr?lang=fr) — 🆕 **reescritos em 28/12** (372 linhas cada, paridade estrutural 29 headings / 106 linhas de tabela / 11 bullets / 9 blocos de código), cobrindo policy/baseline antes da rede, risk assessment, forges suportados (Azure DevOps recusado), endpoints de diff por forge, escopo de cache, conteúdo do comentário, skill + policy, MCP `review_remote_pr` read-only, 18 variáveis de ambiente e `Related Documentation` (9 links). Os docs vizinhos `risk-scoring.*` (`--review-pr` → `review-pr`), `ARCHITECTURE.*` e `README.*` (Azure DevOps removido do review-pr) e `baseline-suppressions.*` (linha do `gitpr review-pr`) foram corrigidos nos mesmos idiomas.
 * **Hunk Binário no Diff Remoto:** `filter_excluded_sections` sempre aplica `collapse_binary_hunks()`, inclusive nos early exits.
 * **Testes:** 4 arquivos em `tests/review/` (**97 cenários**).
+* **Documentação:** [docs/review-pr](/docs/review-pr?lang=pt_br)
 
 ### **27. Resolução de Identidade do Revisor (`src/reviewer_resolution.py`)**
 
@@ -421,6 +449,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Companheiro Legado:** se um provider de terceiros devolver `None`, o log diz `(no read-back)` e o fluxo segue — um read-back ausente **nunca** é tratado como falha.
 * **Resumo de Blame:** `ReviewerSuggestionResult` tem `files_with_blame`/`files_without_blame`; a CLI imprime **uma** linha consolidada — só quando há arquivos sem blame.
 * **Testes:** `tests/test_reviewer_resolution.py` (18) + `test_github_provider.py` (83), `test_pr_publish_app.py` (59), `test_suggest_reviewers.py` (19), `test_reviewer_suggestion.py` (18) e `test_main_suggest_reviewers.py` (8).
+* **Documentação:** [docs/suggested-reviewers](/docs/suggested-reviewers?lang=pt_br)
 
 ### **28. Subcomando `gitpr demo` — Tour Guiado sobre Exemplos Gravados (`src/demo/`)**
 
@@ -432,6 +461,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **CLI:** `gitpr demo` com `--scenario`, `--lang` e `--no-tui`.
 * **Testes:** 6 arquivos em `tests/demo/` (**155 cenários**).
 * **Artefatos:** `docs/demo.*.md` em 5 idiomas, `README.*` (5) e as métricas de exemplo do tour.
+* **Documentação:** [docs/demo](/docs/demo?lang=pt_br)
 
 ### **29. Selo GitPR e Comando `gitpr badge` (`src/branding/`)**
 
@@ -445,6 +475,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Configuração:** `GITPR_BADGE` (default `true`) — opt-out **read-only**.
 * **Testes:** 7 arquivos em `tests/badge/` (**85 cenários** 🆕; +2 — `test_badge_append.py` 10, `test_badge_cli.py` 16, `test_badge_builder.py` 19).
 * **Artefatos:** `docs/badge.*.md` em 5 idiomas, os `README*` atualizados, e o plano/survey `20261119_badgeforge_migration_*`.
+* **Documentação:** [docs/badge](/docs/badge?lang=pt_br)
 
 ### **30. Subcomando `gitpr split` — Commits Atômicos por Hunk (`src/split/`)**
 
@@ -456,6 +487,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Relação com a TUI de Commit:** o `split` e o `-c` atacam o mesmo problema em alturas diferentes — o `split` propõe **vários** commits a partir da árvore; a `CommitApp` organiza **um** commit a partir do índice.
 * **Testes:** 6 arquivos em `tests/split/` (**101 cenários**).
 * **Artefatos:** `docs/split-command.md` em 5 idiomas, ADR-006, `glossary-gitpr-split.md`, spec/plano e survey.
+* **Documentação:** [docs/split-command](/docs/split-command?lang=pt_br)
 
 ### **31. Varredura de Segredos Embutida (`src/security_ruleset.py`)**
 
@@ -465,19 +497,23 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Por que no Pacote e Não no Template:** Um portão de segredos precisa se comportar **igual** em toda máquina e em todo CI.
 * **Configuração:** `GITPR_LINTER_SECURITY` (default `true`; opt-out fail-open) e `GITPR_LINTER_SECURITY_DISABLED_RULES` (`;`-separadas).
 * **Testes:** `tests/test_security_ruleset.py` (**77 cenários**) — a invariante "o alerta nunca ecoa o valor" segue valendo.
-* **Artefatos:** ADR-007, [ADR-0017](docs/adr/0017-secret-ruleset-coverage-extension.md), `glossary-gitpr-secret-scanning.md`, spec/plano/survey e relatórios de tarefa.
+* **Artefatos:** [ADR-0008](docs/adr/0008-secret-ruleset-location-and-severity.md), [ADR-0017](docs/adr/0017-secret-ruleset-coverage-extension.md), `glossary-gitpr-secret-scanning.md`, spec/plano/survey e relatórios de tarefa.
+* **Documentado em 5 idiomas:** [docs/secret-scanning](/docs/secret-scanning?lang=pt_br) (5 arquivos), com links no README, em [docs/linter-regras-customizadas](/docs/linter-regras-customizadas?lang=pt_br) e [docs/check-ci](/docs/check-ci?lang=pt_br).
+* **Documentação:** [docs/secret-scanning](/docs/secret-scanning?lang=pt_br)
 
 ### **32. Bridges SAST — Semgrep, Gitleaks e Bandit (`src/infrastructure/linter/external/`)**
 
 * **O que é:** Uma camada **opt-in** que pluga scanners de segurança de terceiros no pipeline de linter existente.
 * **Escopo Bounded:** Rodam **só** quando habilitados e **só** sobre os arquivos tocados pelo diff.
 * **Contrato Comum:** `ExternalLinterBridge` (ABC) com execução endurecida de `subprocess` (`shell=False`, timeout estrito, `stdin=DEVNULL`, UTF-8 com `errors='replace'`).
-* **Deduplicação é o Ponto:** `deduplicate_secret_findings()` funde achados do Gitleaks e do ruleset regex no mesmo arquivo e linha numa **única** entrada confirmada `[Gitleaks + Regex]`.
+* **Deduplicação é o Ponto:** `deduplicate_secret_findings()` funde achados do Gitleaks e do ruleset regex no mesmo arquivo e linha numa **única** entrada confirmada, com source `gitleaks+regex` (renderizada `[Gitleaks+regex:<rule_id>]`) e o sufixo `(Confirmed by Gitleaks + Static Regex)`.
 * **Segredos Mascarados:** `mask_secret_value()` garante que o valor nunca chegue ao achado, ao log ou à telemetria.
 * **Resolução em Três Camadas:** `load_sast_config()` lê defaults → `.gitpr.linter.yml` (bloco `sast`, caindo para `linter.external`) → variáveis `GITPR_SAST_*`. **Todas default `false`**.
 * **Degradação Graciosa:** Ferramenta habilitada mas ausente do `PATH` emite aviso e a execução continua.
 * **Testes:** 4 arquivos em `tests/infrastructure/linter/external/` (**14 cenários**) + `tests/domain/linter/test_sast_finding_mapper.py` (2) + `tests/domain/linter/test_structured_findings.py` (44).
 * **🆕 Textos Exibidos Localizados:** o sufixo de confirmação do Gitleaks e o de confiança do Bandit passaram por `__()` em `v0.0.47`; o contrato de parsing não mudou.
+* **Documentado em 5 idiomas:** [docs/sast-bridges](/docs/sast-bridges?lang=pt_br) (5 arquivos), com links no README, em [docs/secret-scanning](/docs/secret-scanning?lang=pt_br), [docs/linter-regras-customizadas](/docs/linter-regras-customizadas?lang=pt_br) e [docs/check-ci](/docs/check-ci?lang=pt_br).
+* **Documentação:** [docs/sast-bridges](/docs/sast-bridges?lang=pt_br)
 
 ### **33. Subcomando `gitpr tests generate` — Geração de Suíte por IA (`src/domain/tests_generation/`, `src/application/`)**
 
@@ -487,6 +523,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Apresentação:** Grupo `tests` com `generate` (`--file`, `--finding`, `--framework`, `--apply`, `--provider`); dry run é o default e sobrescrever teste existente pede confirmação com **No** pré-selecionado.
 * **Documentado em 5 idiomas:** `docs/tests-generate.*.md` (5 arquivos), com link no `gitpr tests generate` (epilog) e no README.
 * **Skill:** `.gitpr.tests.md` em `SKILL_LABELS`, `mcp_server.SKILL_FILES` e `SKILL_FILES_BY_TYPE`.
+* **Documentação:** [docs/tests-generate](/docs/tests-generate?lang=pt_br)
 
 ### **34. Subcomando `gitpr explain` e a Flag `--explain` — Guia do Revisor (`src/domain/pr/`)**
 
@@ -499,6 +536,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **`-h --explain` Consertado:** a opção usava dest `explain_flag`, mas o `HELP_MAP` procurava `explain`.
 * **Documentado em 5 idiomas:** `docs/explain-pr.*.md` (5 arquivos), com link no `HELP_MAP["explain"]`, no epilog do comando e no README.
 * **Configuração:** `GITPR_EXPLAIN_BY_DEFAULT` (default `false`).
+* **Documentação:** [docs/explain-pr](/docs/explain-pr?lang=pt_br)
 
 ### **35. Suíte Determinística e o CI (`.github/workflows/tests.yml`, `release.yml`)**
 
@@ -513,6 +551,8 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **✅ Falhas de i18n e de versão zeradas:** `tests/test_i18n.py` está verde (0 chaves ausentes, 0 órfãs; guarda AST `TestDisplayedTextUsesI18n` com 5 cenários) e `tests/unit/test_version_consistency.py` está verde com `CLAUDE.md`/`GEMINI.md` em 1.10.1 = `src.updater.__version__`. 🆕 **A suíte completa rodou nesta geração: `3551 passed, 3 skipped, 252 subtests passed in 810.03s (0:13:30)` (exit 0, 12 warnings de deprecação esperados do shim `github_api`).**
 * **Workflow da extensão:** `.github/workflows/extension.yml` roda `npm install`, compila, testa e empacota o VSIX. O job `github-release` anexa o `.vsix` aos GitHub Releases de tags `ext-v*`; o job `publish-marketplaces` avalia cada PAT de forma independente e é não-bloqueante.
 * **Workflow de Release:** `release.yml` roda testes, verifica a consistência tag ↔ `src.updater.__version__`, builda sdist/wheel, valida com `twine check --strict`, publica por Trusted Publishing (OIDC) e cria o GitHub Release.
+* **Documentado em 5 idiomas:** [docs/testing-and-ci](/docs/testing-and-ci?lang=pt_br) (5 arquivos), com links no README. 🆕 Em 28/12 os 5 docs passaram a refletir o workflow `.github/workflows/pr-review.yml` com o provider `deepseek` e o secret `DEEPSEEK_API_KEY` (`action.yml` já mapeia `GEMINI_API_KEY`/`DEEPSEEK_API_KEY` conforme `inputs.provider`).
+* **Documentação:** [docs/testing-and-ci](/docs/testing-and-ci?lang=pt_br)
 
 ### **36. Ledger SQLite de Telemetria (`src/ledger.py`, `src/infrastructure/git/identity.py`)**
 
@@ -532,6 +572,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **A Seção de Ciclo é a Única que o Ledger Não Responde:** lista PRs mergeados via `ScmProvider.list_pull_requests`; toda falha degrada para `Not read: <razão>`.
 * **Apresentação Completa:** grupo `gitpr metrics` com 8 subcomandos, dashboard lendo o ledger em thread de trabalho e o assistente de migração de três opções.
 * **Testes:** `tests/test_metrics.py` (**175 cenários**).
+* **Documentação:** [docs/metricas-telemetria](/docs/metricas-telemetria?lang=pt_br)
 
 ### **37. Subcomando `gitpr mentor` e a Flag `--mentor` — Modo Mentor (`src/domain/mentor/`)**
 
@@ -543,6 +584,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Skill e Registro:** `.gitpr.mentor.md` registrado em `SKILL_FILES_BY_TYPE`, em `mcp_server.SKILL_FILES` e em `SKILL_LABELS`, com templates em **5 idiomas**.
 * **Testes:** `tests/domain/mentor/test_mentor_explanation_builder.py` (8), `tests/application/use_cases/test_generate_mentor_explanation.py` (5) e `tests/test_mentor_cli.py` (4).
 * **Artefatos:** `docs/mentor-mode.*.md` em **5 idiomas**, ADR-009, `glossary-gitpr-mentor.md`, spec e relatórios de tarefa.
+* **Documentação:** [docs/mentor-mode](/docs/mentor-mode?lang=pt_br)
 
 ### **38. Subcomando `gitpr risk` — Score de Risco Determinístico (`src/domain/risk/`)**
 
@@ -557,6 +599,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Configuração por Projeto:** `templates/gitpr.risk.yml` (ou `.gitpr/skill/gitpr.risk.yml`) sobrescreve pesos, limiares e caminhos críticos.
 * **Testes:** `tests/domain/risk/` (2 arquivos, 10), `tests/application/use_cases/test_calculate_risk.py` (5), `tests/infrastructure/git/test_risk_history_reader.py` (4), `tests/infrastructure/git/test_test_matcher.py` (5) e `tests/test_risk_cli.py` (4).
 * **Artefatos:** `docs/risk-scoring.*.md` em **5 idiomas**, ADR-0011, `glossary-gitpr-risk-scoring.md` e relatórios de tarefa.
+* **Documentação:** [docs/risk-scoring](/docs/risk-scoring?lang=pt_br)
 
 ### **39. Subcomando `gitpr policy` — Policy Packs Versionados (`src/domain/policy/`, `src/infrastructure/policy/`)**
 
@@ -572,6 +615,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Dependência:** `packaging>=23.0` (SemVer/PEP 440).
 * **Testes:** `tests/domain/policy/` (4 arquivos, 126), `tests/application/use_cases/` (4 arquivos de policy, 89), `tests/test_policy_cli.py` (26) e `tests/integration/test_policy_effect_on_review_linter_risk.py` (31).
 * **Artefatos:** `docs/policy-packs.*.md` em **5 idiomas**, ADR-0012, `glossary-policy-packs.md`, spec/plano/survey.
+* **Documentação:** [docs/policy-packs](/docs/policy-packs?lang=pt_br)
 
 ### **40. Subcomando `gitpr baseline` — Baseline e Supressões Auditáveis (`src/domain/baseline/`)**
 
@@ -592,6 +636,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Refatoração que a Feature Exigiu:** `NormalizedFinding` virou tipo canônico em `src/domain/finding/`.
 * **Testes:** `tests/domain/baseline/` (5 arquivos, **126**), `tests/application/use_cases/` (5 arquivos, **141**), `tests/infrastructure/baseline/test_local_baseline_repository.py` (24), `tests/domain/finding/test_finding_types.py` (3), `tests/domain/linter/test_structured_findings.py` (44), `tests/test_baseline_cli.py` (54) e `tests/integration/test_baseline_effect_on_review_linter_risk.py` (34) + `tests/integration/test_baseline_exit_code_contract.py` (8).
 * **Artefatos:** `docs/baseline-suppressions.*.md` em **5 idiomas**, ADR-0013, `glossary-baseline.md`, spec/plano/survey e relatório de tarefa.
+* **Documentação:** [docs/baseline-suppressions](/docs/baseline-suppressions?lang=pt_br)
 
 ### **41. Subcomando `gitpr check` — Portão Unificado de CI (`src/domain/check/`, `src/infrastructure/ci/`)**
 
@@ -608,6 +653,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **MCP:** o tool `run_check` devolve o envelope JSON do mesmo pipeline, com `no_ia` default `true`.
 * **🆕 Mensagens de JUnit Localizadas:** as duas mensagens de execução incompleta do `junit_builder` passaram por `__()` em `v0.0.47`; os cenários de `test_junit_builder.py` seguem 2.
 * **Artefatos:** `docs/check-ci.*.md` em **5 idiomas**, ADR-0014 + ADR-0029, `glossary-check-ci.md`, spec, `plansfacts` e survey.
+* **Documentação:** [docs/check-ci](/docs/check-ci?lang=pt_br)
 
 ### **42. Extensão de Editor — VS Code e Cursor (`extensions/vscode/`)**
 
@@ -626,6 +672,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **O Que a Extensão Não Faz:** não commita, não faz push e não publica sem confirmação. O comando `gitpr.commit` da extensão chama a tool MCP `generate_commit_message` — ele **não** abre a TUI.
 * **Testes:** suíte Mocha própria (7 cenários, incluindo stdio real) + `tests/test_mcp_server.py` (**118 cenários**). 🆕 Não existe hoje um teste que compare o conjunto de chaves dos bundles `pt-pt` com o inglês — a validação da Etapa 8 foi manual.
 * **Artefatos:** `docs/editor-extension.*` em **5 idiomas**, `docs/marketplace-publishing-guide.*` em **5 idiomas**, [ADR-0015](docs/adr/0015-editor-extension-thin-client.md), `glossary-editor-extension.md`, specs, `plansfacts` e relatórios.
+* **Documentação:** [docs/editor-extension](/docs/editor-extension?lang=pt_br)
 
 ### **43. TUI de Commit Interativo (`src/ui/commit_app.py`)**
 
@@ -645,6 +692,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Estabilidade no Windows:** o teste do fluxo headless completo é pulado em `win32`; o roteamento com/sem TTY mocka a checagem de internet.
 * **Testes:** `tests/test_commit_app.py` (**17 cenários**).
 * **Artefatos:** `docs/commit-message-ia.*` nos **5 idiomas** e o relatório de tarefa do Gemini.
+* **Documentação:** [docs/commit-message-ia](/docs/commit-message-ia?lang=pt_br)
 
 ### **44. Fechamento Automático de Issues (`src/issue_autoclose/`) — Multi-Forge**
 
@@ -663,6 +711,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Telemetria:** uma linha `issue_autoclose` por decisão (`asked`, `accepted`, `skipped_reason`).
 * **Testes:** 5 arquivos em `tests/issue_autoclose/` (**126 cenários**) + `tests/test_transfer_issue.py` (**18 cenários**, na raiz) + 🆕 `tests/scm/test_github_subissues.py` (**34 cenários**, sub-issues e limpeza de Project boards) + 🆕 `tests/test_subissue_config.py` (**4 cenários**).
 * **Artefatos:** [ADR-0027](docs/adr/0027-multiforge-issue-autoclose.md), `docs/specs/issue-autoclose/`, `docs/issue-autoclose.*` em **5 idiomas**, 🆕 `docs/issue-transfer.*` em **5 idiomas**, `docs/issue-tui-help.*`, `docs/config-tui.*` e `docs/metricas-telemetria.*`, README nos 5 idiomas e relatórios de tarefa.
+* **Documentação:** [docs/issue-autoclose](/docs/issue-autoclose?lang=pt_br)
 
 ### **45. Base do PR por Projeto (`src/project_config.py`, `src/ui/pr_base_app.py`)**
 
@@ -679,6 +728,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Efeito Colateral Declarado:** rodar `gitpr` num repositório passa a criar o arquivo na primeira execução. Arquivo existente nunca é sobrescrito; se o `.gitignore` exclui o caminho, um aviso explica que o valor não será versionado.
 * **Testes:** `tests/test_project_config.py` (**49**), `tests/test_project_config_cli.py` (7), `tests/test_pr_base_app.py` (12) + ampliações em `test_config_app.py` (94), `test_config_schema.py` (55), `test_config_store.py` (22), `test_mcp_server.py` (118) e `test_core.py` (49).
 * **Artefatos:** [ADR-0016](docs/adr/0016-project-local-pr-base.md), [ADR-0032](docs/adr/0032-project-configuration-seed-segregation.md), `docs/plans/develop_natan/20261030_project_pr_base_plansfacts.md`, `docs/survey/20261030_project_pr_base_surveyfacts.md` e os tópicos `docs/config-tui.*`/`docs/install-wizard.*`/`docs/pr-descricao-padrao.*`/`docs/pull-request-publication.*` nos 5 idiomas.
+* **Documentação:** [docs/pull-request-publication](/docs/pull-request-publication?lang=pt_br)
 
 ### **46. Configuração SCM por Repositório e por Forge (`src/scm_settings.py`)**
 
@@ -696,6 +746,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Não-Interativo Nunca Pergunta:** `validate_or_request_scm_token(..., allow_prompt=False)` em hooks, MCP e CI devolve "rode `gitpr --init`", não apaga a credencial salva e ainda usa um token validado que não pôde ser persistido.
 * **Testes:** `tests/scm/test_scm_settings.py` (28) + `tests/scm/test_factory.py` (15) + `tests/scm/test_init_wizard.py` (21) + ampliações em `test_azure_devops_provider.py` (51), `test_bitbucket_provider.py` (49), `test_gitlab_provider.py` (56) e `tests/test_tui_issue_token.py` (8).
 * **Artefatos:** [ADR-0028](docs/adr/0028-per-provider-scm-settings.md), [ADR-0033](docs/adr/0033-per-repo-scm-provisioning-migration.md), `docs/plans/develop_natan/20261107_per_provider_scm_settings_plansfacts.md`, `docs/plans/develop_natan/20261110_scm_per_repo_migration_note_plansfacts.md`, `docs/scm-multiforge.*` (5 idiomas) e o glossário `docs/plans/glossary-scm-multiforge.md`.
+* **Documentação:** [docs/scm-multiforge](/docs/scm-multiforge?lang=pt_br)
 
 ### **47. Subcomando `gitpr seed` — Bootstrap da Configuração Local (`src/core.py`, `src/main.py`)**
 
@@ -712,6 +763,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Ajuda:** `HELP_MAP["seed"]` aponta para `docs/install-wizard.md` e descreve `--force`/`--all`.
 * **Testes:** `tests/test_seed_command.py` (**8 cenários**) + 🆕 `tests/unit/test_project_config_seed_docs.py` (**4 cenários**, paridade do contrato da ADR-0032).
 * **Artefatos:** `docs/install-wizard.*` (5 idiomas), [ADR-0032](docs/adr/0032-project-configuration-seed-segregation.md), `docs/plans/develop_natan/20261105_seed_local_conf_plansfacts.md`, survey e walkthrough, e o termo **Project configuration seed** no `CONTEXT.md`.
+* **Documentação:** [docs/install-wizard](/docs/install-wizard?lang=pt_br)
 
 ---
 
@@ -727,6 +779,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Campo no schema e TUI de configuração:** `GITPR_ISSUE_SUBISSUE` vive na categoria `issue`, última linha da aba Issue, rótulo **Ask to Create as Sub-issue**, `KIND_BOOL`, default `false`, `store=STORE_PROJECT`, `doc="sub-issues.md"` — a `FieldRow` ganhou a linha **📚 Documentation** (`#docopen_<key>` + URL `#docurl_<key>`), abrindo `doc_url(field.doc)` com o `?lang=` ativo.
 * **Testes:** `tests/scm/test_github_subissues.py` (**34 cenários**), `tests/test_subissue_config.py` (**4 cenários**), mais o contrato em `tests/scm/test_contract.py` (44) e a configuração em `tests/test_config_app.py` (100) e `tests/test_config_schema.py` (59).
 * **Artefatos:** `docs/sub-issues.*` em **5 idiomas** (tópico novo), `docs/issue-tui-help.*`, `docs/config-tui.*`, `docs/gitpr-issue-option.*`, `docs/issue-autoclose.*`, `README*` (5), `.gitpr/reports/pr_desc/develop_natan_20261225165556_PR_DESC.md` (close #352) e relatórios de tarefa de 2026-12-23 a 2026-12-26.
+* **Documentação:** [docs/sub-issues](/docs/sub-issues?lang=pt_br)
 
 ---
 
@@ -913,9 +966,9 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 - **🆕 Dois módulos novos cobrindo as sub-issues nativas:** `tests/scm/test_github_subissues.py` (34 cenários) para `addSubIssue`, `parse_issue_url()`, a paginação/retry da limpeza de Project boards e a degradação em forges sem suporte, e `tests/test_subissue_config.py` (4) para `GITPR_ISSUE_SUBISSUE`/`issue.sub_issue_enabled` — nasceram nos commits `07e67fb`, `e765050`, `bb7c35b` e `db0b1c3`.
 - **🆕 O guarda AST `TestDisplayedTextUsesI18n` entrou em `tests/test_i18n.py`:** 5 cenários que falham se um literal exibido em `DISPLAY_SINKS`/`MCP_DECORATORS` não passar por `__()`; a allowlist `ALLOWED_DISPLAY_LITERALS` cobre as três chaves de identidade técnica.
 - **🆕 `tests/test_doc_links.py` ganhou `TestDocsRelativeLinks`:** 3 cenários que varrem **todo** `docs/*.md` de topo e recusam link relativo quebrado — foi o que acompanhou a consolidação dos ADRs em `docs/adr/0001`–`0035`.
-- **✅ As 4 falhas do relatório anterior foram zeradas:** as 37 chaves ausentes e a órfã foram corrigidas nos seis dicionários (`__lang_version__` v0.0.46), e `CLAUDE.md`/`GEMINI.md` foram alinhados a 1.10.1 = `src.updater.__version__` no bump staged.
+- **✅ As 4 falhas do relatório anterior foram zeradas:** as 37 chaves ausentes e a órfã foram corrigidas nos seis dicionários (`__lang_version__` v0.0.46), e `CLAUDE.md`/`GEMINI.md` foram alinhados a 1.10.1 = `src.updater.__version__` no commit do bump (`9132bf5`).
 - **✅ Suíte completa verde nesta geração:** `python -m pytest -q` → **3551 passed, 3 skipped, 252 subtests passed in 810.03s (0:13:30)**, exit 0, 12 warnings (os `DeprecationWarning` esperados do shim `github_api`); `pytest --collect-only -q` confirma **3554 cenários em 171 módulos**.
-- **⚠️ Release 1.10.0 publicada; 1.10.1 preparada localmente:** o PyPI serve **1.10.0**, o tag `v1.10.0` está alinhado em `81a015c` (PR #348); a seção `## [1.10.1] - 2026-12-26` está no `CHANGELOG.md` com o artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md`, o bump 1.10.1 está staged e o tag `v1.10.1` ainda não existe.
+- **✅ Release 1.10.1 publicada:** o PyPI serve **1.10.1**; o tag `v1.10.0` está alinhado em `81a015c` (PR #348) e a 1.10.1 fechou o ciclo — seção `## [1.10.1] - 2026-12-26` no `CHANGELOG.md`, artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md`, bump `9132bf5`, merge do PR #358 (`fb8f1cc`) e tag `v1.10.1` em `fb8f1cc`.
 - **✅ A paridade de documentação encolheu para 5 dívidas:** `_EN_ONLY = {}` e `_PARITY_EXCEPTIONS` mantém `check-ci`, `git-hooks-locais`, `git-status`, `linter-regras-customizadas` e `mentor-mode` — `ARCHITECTURE` e `skill-template` saíram depois da reescrita/refresco dos docs (24/12 e 26/12). Qualquer documento novo na raiz de `docs/` precisa das quatro traduções, ou o CI falha de propósito.
 - **⚠️ Sem teste de paridade dos bundles da extensão:** os arquivos `pt-pt` foram verificados por script manual (chaves e placeholders `{n}`); nada na suíte impede que um novo `package.nls.*` nasça incompleto. A janela não tocou a extensão.
 - **`tests/conftest.py` segue hermético:** `GITPR_SHOW_LOGS=false`, `GITPR_SKIP_UPDATE_CHECK=true`, `GITPR_LANG=en_us`, `GITPR_LINTER_SECURITY=false`, `LANG_VERSION` na versão do código e `GITPR_SKIP_PROJECT_CONFIG_SEED=true`.
@@ -931,23 +984,26 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Cobertura i18n:** **1896 chaves** em **todos os seis** dicionários (`es.json`, `es_es.json`, `fr.json`, `fr_fr.json`, `pt_br.json`, `pt_pt.json`), com **0 ausentes e 0 órfãs** — ✅ `tests/test_i18n.py` tem **27 cenários** (eram 22), incluindo o guarda AST `TestDisplayedTextUsesI18n`, e está verde. As 37 chaves ausentes + 1 órfã do relatório anterior foram sincronizadas em `v0.0.46`, e o `v0.0.47` acrescentou 28 chaves de exibição.
 * **`__lang_version__` subiu para v0.0.47:** de v0.0.44 → v0.0.45 → v0.0.46 → v0.0.47 nesta janela.
 * **Fontes de tradução em lockstep:** uma chave nova precisa existir no código (fonte), em `langs/pt_br.json` (**lista mestra**), nos dicts FR/ES de `scripts/sync_all_langs.py` e nos valores curados de `scripts/fix_mangled_i18n_keys.py`; o extrator de chaves é **AST** nos dois lados.
-* **🆕 Tópico novo:** `docs/sub-issues.*` (**5 arquivos** — link de sub-issue nativa, opt-in e limpeza de Project boards).
-* **🆕 A raiz de `docs/` subiu para 54 tópicos:** **54 tópicos canônicos** × 5 idiomas = **270 arquivos**, sem tópico parcial. O tópico novo já nasceu nos cinco idiomas.
+* **🆕 Tópicos novos:** [docs/sub-issues](/docs/sub-issues?lang=pt_br) (**5 arquivos** — link de sub-issue nativa, opt-in e limpeza de Project boards), criado em 26/12, e, em 27/12, [docs/animated-spinner](/docs/animated-spinner?lang=pt_br) (80 linhas), [docs/sast-bridges](/docs/sast-bridges?lang=pt_br) (76), [docs/secret-scanning](/docs/secret-scanning?lang=pt_br) (84), [docs/smart-cache](/docs/smart-cache?lang=pt_br) (89) e [docs/testing-and-ci](/docs/testing-and-ci?lang=pt_br) (65) — **5 arquivos cada**.
+* **🆕 A raiz de `docs/` subiu para 59 tópicos:** **59 tópicos canônicos** × 5 idiomas = **295 arquivos**, sem tópico parcial. Todos os tópicos novos já nasceram nos cinco idiomas.
 * **`CONTEXT.md` segue com 56 termos** (inalterado nesta janela).
 * **🆕 Tópicos atualizados nesta janela:**
   - `docs/ARCHITECTURE.*` (**5 arquivos**) — reescrita completa (24/12, 486 linhas) e refresco (26/12) com a mesma assinatura estrutural nas 5 línguas (36 headings, 53 linhas de tabela, 153 bullets, 4 cercas); saiu de `_PARITY_EXCEPTIONS`.
   - `docs/mcp-integration.*` (**5 arquivos**) — 18 tools / 19 recursos alinhados ao registry.
   - `docs/skill-template.*` (**5 arquivos**) — 11 skills; saiu de `_PARITY_EXCEPTIONS`.
   - `docs/gitpr-issue-option.*` (**5 arquivos**) — `--parent TEXT` e `--remove-from-projects`.
-  - `docs/linter-regras-customizadas.*` (**4 traduções**) — cercas YAML fechadas.
+  - [docs/linter-regras-customizadas](/docs/linter-regras-customizadas?lang=pt_br) (**5 arquivos**) — cercas YAML fechadas; em 27/12 a tabela do ruleset de segredos (`ASIA…`, `gh[pousr]_…`/`github_pat_…`, `xox[baprscd]-…`), os filtros de placeholder/runtime e as notas de cobertura foram atualizados.
   - `docs/issue-tui-help.*`, `docs/issue-autoclose.*`, `docs/config-tui.*`, `docs/map-reduce-diff.*`, `docs/auto-update.*`, `docs/baseline-suppressions.*` (**5 arquivos cada**) e `README*` (5) — links de ADR re-apontados para `docs/adr/`, documentação de sub-issues e `gitpr metrics`.
-* **Documentação em 5 idiomas:** **54 tópicos canônicos** (🆕 **54 completos, 0 parciais**) + **6 entradas em `docs/extra/`** (`como_reverter_commit_git_localmente.md`, `deepseek_v3_tokenizer/`, `github-issue-prompt-com-gh.md`, `gitpr_sintese_monetizacao.md`, `progit.pdf`, `testar_sem_usar_pypi.md`), explicitamente fora do contrato.
+  - `README.*` (5), [docs/ARCHITECTURE](/docs/ARCHITECTURE?lang=pt_br) (5), [docs/check-ci](/docs/check-ci?lang=pt_br) (5) e [docs/version-markers](/docs/version-markers?lang=pt_br) (5) — em 27/12, links para os tópicos novos (`secret-scanning`, `sast-bridges`, `testing-and-ci`, `animated-spinner`, `smart-cache`) e `## 8. Related Documentation` em `check-ci.*`.
+  - [docs/review-pr](/docs/review-pr?lang=pt_br) (**5 arquivos**) — reescrita completa em 28/12 (372 linhas cada; paridade 29 headings / 106 linhas de tabela / 11 bullets / 9 blocos de código).
+  - [docs/risk-scoring](/docs/risk-scoring?lang=pt_br) (5), [docs/ARCHITECTURE](/docs/ARCHITECTURE?lang=pt_br) (5), [docs/baseline-suppressions](/docs/baseline-suppressions?lang=pt_br) (5), [docs/testing-and-ci](/docs/testing-and-ci?lang=pt_br) (5) e `README.{md,pt_br,pt_pt,es_es}` (4) — correções em 28/12: `--review-pr` → `review-pr`, Azure DevOps fora do review-pr, célula do `gitpr review-pr` e provider `deepseek`/`DEEPSEEK_API_KEY`.
+* **Documentação em 5 idiomas:** **59 tópicos canônicos** (🆕 **59 completos, 0 parciais**) + **6 entradas em `docs/extra/`** (`como_reverter_commit_git_localmente.md`, `deepseek_v3_tokenizer/`, `github-issue-prompt-com-gh.md`, `gitpr_sintese_monetizacao.md`, `progit.pdf`, `testar_sem_usar_pypi.md`), explicitamente fora do contrato.
 * **🆕 ADRs consolidados em série única:** os **35 ADRs** que viviam espalhados em `docs/plans/ADR-*.md` (17), `docs/adr/*.md` (11) e `docs/specs/issue-autoclose/adrs/ADR-*.md` (7) foram movidos para `docs/adr/0001`–`0035` em ordem cronológica (`NNNN-slug.md`), com H1 normalizado `# ADR-NNNN — <title>`, links re-raizados e referências reescritas em `CLAUDE.md`, docs nos 5 idiomas, docstrings, testes, glossários, specs e `.claude/memory/github-api-shared-module.md` (`81a015c`).
 * **Skills locais do Claude Code:** `.claude/skills/` com **29 skills** (contagem inalterada).
 * **Memory Index:** `.claude/memory/MEMORY.md` com **40 padrões** (inalterado).
-* **Relatórios de tarefas:** `docs/claude-code/reports/develop_natan/` (**133**; **+9**) + `docs/claude-code/reports/feat/` (**13 arquivos**, **+1**) + `docs/claude-code/reports/main/` (**1**) e `docs/gemini/reports/` (**76**; **+1**: bump 1.10.0), mais `docs/gemini/walkthrough/` (**47**; **+0**).
-* **Relatórios de status:** `docs/reports/` — este é o **28º relatório** (v0.0.28); o v0.0.27 nunca é sobrescrito.
-* **Planos de desenvolvimento:** **190** arquivos em `docs/plans/` + **51 arquivos em `docs/gemini/plans/`** + **78 arquivos em `docs/survey/`** (+10).
+* **Relatórios de tarefas:** `docs/claude-code/reports/develop_natan/` (**137**; **+13**) + `docs/claude-code/reports/feat/` (**13 arquivos**, **+1**) + `docs/claude-code/reports/main/` (**1**) e `docs/gemini/reports/` (**76**; **+1**: bump 1.10.0), mais `docs/gemini/walkthrough/` (**47**; **+0**).
+* **Relatórios de status:** `docs/reports/` — este é o **28º relatório** (v0.0.28), atualizado no lugar em 27/12 (docs de módulos, `ee792aa`) e em 28/12 (documentação do `review-pr` e reconciliação de números); o v0.0.27 nunca é sobrescrito.
+* **Planos de desenvolvimento:** **194** arquivos em `docs/plans/` + **51 arquivos em `docs/gemini/plans/`** + **81 arquivos em `docs/survey/`** (+13).
 
 ---
 
@@ -956,15 +1012,15 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 1. **PyPI (canal único):** `python -m build` → `twine upload dist/*` → `pip install gitpr-cli`
 2. **Atualização obrigatória com janela corrida:** a execução verifica o PyPI no startup e **bloqueia com exit code 1** se houver versão mais nova, imprimindo `pip install --upgrade gitpr-cli`. A resposta fica em cache por **1 hora** e `--update` **sempre** consulta a rede. A comparação é PEP 440: pré-release remoto não bloqueia instalação estável, versão ilegível conta como desconhecida. O gate cobre subcomandos quando há TTY; CI, pipes, hooks, MCP e `-h` seguem isentos.
 3. **GitHub Releases:** produção automatizada pelo `release.yml` em tags `v*` — build, validação, Trusted Publishing e criação do release com artefatos.
-4. **GitHub Actions:** workflow `pr-review.yml` + `action.yml` (instala via pip) + `tests.yml` (matriz Python 3.10 e 3.13) + `extension.yml` (VSIX; job `github-release` em `ext-v*` e job `publish-marketplaces` com gate granular por PAT) + `release.yml` (PyPI + GitHub Release em `v*`). O `action.yml` chama um único passo `gitpr check` — **quebra declarada** para quem usava `--linter` + `--fullreview`, coberta por teste de paridade de documentação e pelo ADR-0029.
+4. **GitHub Actions:** workflow `pr-review.yml` + `action.yml` (instala via pip) + `tests.yml` (matriz Python 3.10 e 3.13) + `extension.yml` (VSIX; job `github-release` em `ext-v*` e job `publish-marketplaces` com gate granular por PAT) + `release.yml` (PyPI + GitHub Release em `v*`). O `action.yml` chama um único passo `gitpr check` — **quebra declarada** para quem usava `--linter` + `--fullreview`, coberta por teste de paridade de documentação e pelo ADR-0029. 🆕 O `pr-review.yml` usa o provider `deepseek` com o secret `DEEPSEEK_API_KEY` (`action.yml` já mapeia `GEMINI_API_KEY`/`DEEPSEEK_API_KEY` conforme `inputs.provider`), refletido em [docs/testing-and-ci](/docs/testing-and-ci?lang=pt_br) nos 5 idiomas.
 5. **MCP Server:** entry point `gitpr-mcp` via `pyproject.toml`
 6. **Extensão de Editor:** pacote VSIX independente (`natanfiuza.gitpr`), com canais VS Code Marketplace e Open VSX; requer Node.js 20+ apenas para build, não para uso. 🆕 O VSIX agora carrega **cinco** locales; o workflow precisa incluir os dois arquivos `pt-pt` no pacote.
 7. **Templates e idiomas OTA:** `templates/` e `langs/*.json` servidos do GitHub (main) — `__lang_version__` **v0.0.47** (subiu de v0.0.44 → v0.0.45 → v0.0.46 → v0.0.47 nesta janela) e `__scripts_version__` **v0.0.4** (inalterada) renovam as cópias locais de `~/.gitpr/langs/` e os hooks.
 8. **Versão derivada do código:** `pyproject.toml` usa `version = {attr = "src.updater.__version__"}` — o `__version__` é a **única** fonte, garantido por [ADR-0019](docs/adr/0019-canonical-package-version-ssot.md) e por `tests/unit/test_version_consistency.py`.
 9. **`package-data` importa:** os quatro packs embutidos (`src/policy_packs/*`) viajam no wheel.
-10. **✅ Estado do release — 1.10.0 publicada no PyPI; 🆕 1.10.1 preparada localmente:** o PyPI serve **1.10.0**, a seção `## [1.10.0] - 2026-12-20` está no `CHANGELOG.md` (`7e6697e`) e o tag `v1.10.0` está **alinhado** em `81a015c` (bump 1.10.0 + consolidação de ADRs, PR #348); o tag `v1.9.0` segue em `3bb8ec6` e o `v1.8.0` em `6cc0508`. A seção `## [1.10.1] - 2026-12-26` foi gerada com `--version 1.10.1 --since v1.10.0` e o artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md` foi escrito; o bump 1.10.1 em `src/updater.py`/`CLAUDE.md`/`GEMINI.md` está **staged, sem commit nem tag `v1.10.1`** — o `release.yml` exige `tag == v{src.updater.__version__}`, então o tag só pode ser criado sobre o commit que levar o bump. ⚠️ O sumário da seção 1.10.0 termina com "version bump to 1.9.0" (o prompt `_summarize_batch` não recebe a versão-alvo); o da 1.10.1 não foi afetado.
+10. **✅ Estado do release — 1.10.1 publicada no PyPI:** o PyPI serve **1.10.1**; a seção `## [1.10.0] - 2026-12-20` está no `CHANGELOG.md` (`7e6697e`) e o tag `v1.10.0` está **alinhado** em `81a015c` (bump 1.10.0 + consolidação de ADRs, PR #348); o tag `v1.9.0` segue em `3bb8ec6` e o `v1.8.0` em `6cc0508`. 🆕 A seção `## [1.10.1] - 2026-12-26` foi gerada com `--version 1.10.1 --since v1.10.0` e o artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md` foi escrito; o bump 1.10.1 em `src/updater.py`/`CLAUDE.md`/`GEMINI.md` foi commitado em `9132bf5` ("chore: bump version to 1.10.1"), mesclado no PR #358 (`fb8f1cc`) e o tag `v1.10.1` aponta para `fb8f1cc` — o `release.yml` exige `tag == v{src.updater.__version__}` e a publicação saiu pelo Trusted Publishing. ⚠️ O sumário da seção 1.10.0 termina com "version bump to 1.9.0" (o prompt `_summarize_batch` não recebe a versão-alvo); o da 1.10.1 não foi afetado.
 11. **⚠️ Tag da 1.7.0 continua desalinhado (herdado):** o `v1.7.0` ao vivo aponta para `b2688c4`, um commit **anterior** ao bump, onde `__version__` era 1.6.0. Não bloqueia a 1.10.0, mas o GitHub Release da 1.7.0 segue sem refletir o código publicado.
-12. **⚠️ Estado do repositório local:** `develop_natan` local = `c0cce58` = `origin/develop_natan`; `origin/main` = `8b03bc3` (merge do PR #355, 2026-12-26, vindo da `develop_natan`); a branch local `main` segue em `b221643` (merge do PR #347, atrás do origin) e `feat/issue-by-pr` local está em `19eae54`; `feat/transfer-issue` em `a68aa7d` e `feat/issue-autoclose` em `2589338`. O working tree mantém os arquivos da release 1.10.1 **staged** (bump + `CHANGELOG.md` + relatórios + artefatos) e este relatório como untracked.
+12. **⚠️ Estado do repositório local:** `develop_natan` local = `ee792aa` = `origin/develop_natan` (docs de módulos nos 5 idiomas); `origin/main` = `fd4d5d3` (merge do PR #359, 2026-12-27, vindo da `develop_natan`); a branch local `main` segue em `b221643` (merge do PR #347, atrás do origin) e `feat/issue-by-pr` local está em `19eae54`; `feat/transfer-issue` em `a68aa7d` e `feat/issue-autoclose` em `2589338`. 🆕 `origin/fix/pin-mcp-lt2` = `091ae5a` (commits `d10f115` "fix: pin mcp<2 (mcp 2.x renamed FastMCP)" e `091ae5a` "fix: pin mcp<2 in Pipfile", 2026-12-27) ainda não foi mesclada. O working tree tem 30 arquivos modificados (reescrita de [docs/review-pr](/docs/review-pr?lang=pt_br) ×5, correções em docs vizinhos e `.github/workflows/pr-review.yml`) e os artefatos da tarefa de docs como untracked, com **nada staged**.
 
 ---
 
@@ -972,7 +1028,7 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 
 | Área | v0.0.27 (anterior) | v0.0.28 (atual) |
 |------|-------------------|-----------------|
-| **Versão GitPR** | 1.9.0 publicada; ⚠️ 1.10.0 preparada (seção no changelog, tag `v1.10.0` em `f6708cc`) com bump/`__version__`/PyPI pendentes | **1.10.0 publicada no PyPI**, tag `v1.10.0` alinhado em `81a015c` (PR #348); 🆕 **1.10.1 preparada localmente** (seção `[1.10.1] - 2026-12-26` + artefato, bump staged, sem tag) |
+| **Versão GitPR** | 1.9.0 publicada; ⚠️ 1.10.0 preparada (seção no changelog, tag `v1.10.0` em `f6708cc`) com bump/`__version__`/PyPI pendentes | **1.10.0 e 1.10.1 publicadas no PyPI**: a 1.10.0 com o tag `v1.10.0` alinhado em `81a015c` (PR #348) e a 1.10.1 com bump `9132bf5` (PR #358, `fb8f1cc`) e tag `v1.10.1` em `fb8f1cc` |
 | **Versão Idioma** | v0.0.44 (inalterada; v0.0.45 planejada no bump 1.10.0) | **v0.0.47** (v0.0.44 → v0.0.45 → v0.0.46 → v0.0.47) |
 | **Versão Scripts Hook** | v0.0.4 (inalterada) | v0.0.4 (inalterada) |
 | **Provedores IA** | Inalterado | Inalterado |
@@ -996,28 +1052,29 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 | **Diff / Smart Excludes** | Inalterado | Inalterado |
 | **Hooks Git** | Inalterados | Inalterados |
 | **Camada SCM** | + 🆕 **transferência de issue** (`TransferTargetRepo`, `list_transferable_repos`, `transfer_issue`) e `PullRequestResult` com `title`/`description`; 373 cenários em `tests/scm/` + 17 na raiz | + 🆕 **sub-issues nativas** (`add_sub_issue(parent_repo=...)`, `parse_issue_url()`, `remove_issue_from_projects()` paginado com retry); 407 cenários em `tests/scm/` (11 arquivos, +34) + 18 na raiz |
-| **Release engine** | Seção 🆕 `[1.10.0] - 2026-12-20` (`7e6697e`); ⚠️ sumário cita 1.9.0; tag `v1.10.0` **anterior** ao changelog; bump pendente | ✅ **1.10.0 publicada**; 🆕 seção `[1.10.1] - 2026-12-26` gerada com `--since v1.10.0` (artefato `develop_natan_20261226091153_RELEASE.md`); ⚠️ sumário da 1.10.0 ainda cita 1.9.0 |
+| **Release engine** | Seção 🆕 `[1.10.0] - 2026-12-20` (`7e6697e`); ⚠️ sumário cita 1.9.0; tag `v1.10.0` **anterior** ao changelog; bump pendente | ✅ **1.10.0 e 1.10.1 publicadas**; 🆕 seção `[1.10.1] - 2026-12-26` gerada com `--since v1.10.0` (artefato `develop_natan_20261226091153_RELEASE.md`), bump `9132bf5`, PR #358 e tag `v1.10.1` em `fb8f1cc`; ⚠️ sumário da 1.10.0 ainda cita 1.9.0 |
 | **Métricas** | Inalterado | Inalterado |
 | **Commit TUI** | Inalterado | Inalterado |
 | **Extensão** | Inalterado | Inalterado (sem teste de paridade dos bundles) |
-| **Documentação** | 🆕 **53 tópicos (53 completos + 0 parciais — 265 arquivos)** + `docs/extra/` fora do contrato | 🆕 **54 tópicos (54 completos + 0 parciais — 270 arquivos)** + `ARCHITECTURE` reescrito/refrescado + **ADRs consolidados** (35 em `docs/adr/0001`–`0035`) |
+| **Documentação** | 🆕 **53 tópicos (53 completos + 0 parciais — 265 arquivos)** + `docs/extra/` fora do contrato | 🆕 **59 tópicos (59 completos + 0 parciais — 295 arquivos)** + `ARCHITECTURE` reescrito/refrescado + **ADRs consolidados** (35 em `docs/adr/0001`–`0035`) + 5 tópicos novos de módulos (27/12) + `review-pr.*` reescrito (28/12) |
 | **Paridade de documentação** | Inalterado (7 dívidas) | 🆕 **5 dívidas** (`ARCHITECTURE` e `skill-template` removidos) + `TestDocsRelativeLinks` varrendo todo `docs/*.md` |
 | **Agenda do domínio** | 🆕 **56 termos** (+ **Retroactive PR issue**) | 56 termos (inalterado) |
 | **CI** | Inalterado | Inalterado |
 | **Suíte de Testes** | 🆕 **3498 cenários (169 arquivos) — +27 cenários, +2 arquivos** | 🆕 **3554 cenários (171 arquivos) — +56 cenários, +2 arquivos** |
 | **Estabilidade da Suíte** | ⚠️ **4 falhas** — 2 de versão (docs em 1.8.0) + 2 de i18n (37 ausentes + 1 órfã) | ✅ **0 falhas** — `3551 passed, 3 skipped` (810 s); as 4 falhas do relatório anterior zeradas |
 | **Dependências** | Nenhuma nova | Nenhuma nova |
-| **Commits desde o relatório** | **10 commits, 5 merges** | **11 commits, 4 merges explícitos** (PRs #348, #350, #351 + merge de `main`) + 2 merges em `origin/main` (PRs #353 e #355) |
-| **PRs referenciados** | **5 PRs novos** (#339, #341, #343, #345, #346); issues #338, #340, #342, #344 | 🆕 **5 PRs novos** (#348, #350, #351, #353, #355); issues #352, #354 |
+| **Commits desde o relatório** | **10 commits, 5 merges** | **15 commits** (+4 no mainline: `9132bf5`, `fb8f1cc`/PR #358, `ee792aa`, `fd4d5d3`/PR #359; +2 em `origin/fix/pin-mcp-lt2`: `d10f115`, `091ae5a`), **6 merges explícitos** (PRs #348, #350, #351 + merge de `main` + PRs #358 e #359) + 2 merges em `origin/main` (PRs #353 e #355) |
+| **PRs referenciados** | **5 PRs novos** (#339, #341, #343, #345, #346); issues #338, #340, #342, #344 | 🆕 **7 PRs novos** (#348, #350, #351, #353, #355, #358, #359); issues #352, #354, #357 |
 | **Roteiro de pendências** | Inalterado (Etapa 8 ainda não marcada) | Inalterado (Etapa 8 ainda não marcada; `docs/prompts/relatorio_pendencias_proximos_passos_i18n.md` intocado desde 2026-11-15) |
 | **Memory Index** | 40 padrões (inalterado) | 40 padrões (inalterado) |
-| **Relatórios de tarefas** | **124 claude-code (+12 feat, +1 main), 75 gemini, 47 walkthrough** | **133 claude-code (+13 feat, +1 main), 76 gemini, 47 walkthrough** |
-| **Planos de desenvolvimento** | **198 planos, 51 gemini, 68 surveys** | **190 planos** (17 ADRs movidos para `docs/adr/`, +9 novos), 51 gemini, **78 surveys** |
+| **Relatórios de tarefas** | **124 claude-code (+12 feat, +1 main), 75 gemini, 47 walkthrough** | **137 claude-code (+13 feat, +1 main), 76 gemini, 47 walkthrough** |
+| **Planos de desenvolvimento** | **198 planos, 51 gemini, 68 surveys** | **194 planos** (17 ADRs movidos para `docs/adr/`, +13 novos), 51 gemini, **81 surveys** |
 ---
 
 ## **🚧 Próximos Passos**
 
-* **🆕 Revisar, commitar e publicar a 1.10.1:** o bump (`src/updater.py`, `CLAUDE.md`, `GEMINI.md`), a seção `## [1.10.1] - 2026-12-26` do `CHANGELOG.md`, o artefato de release e os relatórios estão **staged** no working tree. Depois do commit, criar o tag `v1.10.1` sobre o commit do bump — o `.github/workflows/release.yml` valida `tag == v{src.updater.__version__}` — e empurrá-lo para disparar PyPI (Trusted Publishing) + GitHub Release.
+* **🆕 Mesclar `origin/fix/pin-mcp-lt2` (`091ae5a`):** dois commits de 2026-12-27 pinam `mcp<2` (`d10f115` "fix: pin mcp<2 (mcp 2.x renamed FastMCP)" e `091ae5a` "fix: pin mcp<2 in Pipfile") — correção ainda fora de `origin/main`; abrir PR e mesclar.
+* **🆕 Revisar, commitar e abrir PR dos docs de 28/12:** a reescrita de [docs/review-pr](/docs/review-pr?lang=pt_br) ×5, as correções em `risk-scoring.*`, `ARCHITECTURE.*`, `baseline-suppressions.*`, `testing-and-ci.*` e `README.*`, o `.github/workflows/pr-review.yml` (`provider: 'deepseek'`, secret `DEEPSEEK_API_KEY`) e os artefatos desta tarefa estão no working tree, nada staged.
 * **⚠️ Corrigir o sumário da seção `[1.10.0]` do changelog e o prompt do release engine:** a 1.9.0 termina com "The release is version 1.8.0" e a 1.10.0 termina com "version bump to 1.9.0" — `_summarize_batch` não recebe a versão-alvo no prompt. Corrigir os textos das duas seções e injetar a versão do cabeçalho como fato (o sumário da 1.10.1 não foi afetado, mas a próxima pode ser).
 * **Marcar a Etapa 8 como concluída no roteiro:** `docs/prompts/relatorio_pendencias_proximos_passos_i18n.md` ainda exibe `P8` como pendente e o heading da Etapa 8 sem `✅`, embora `5b44c0b` tenha entregue os dois bundles `pt-pt`. O arquivo segue intocado desde 2026-11-15.
 * **Criar teste de paridade dos bundles da extensão:** a Etapa 8 foi validada por script manual. Um teste que compare o conjunto de chaves e os placeholders `{n}` de `package.nls.pt-pt.json`/`bundle.l10n.pt-pt.json` com os arquivos em inglês impediria que um locale novo nascesse incompleto.
@@ -1027,8 +1084,8 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * **Publicar a extensão nos marketplaces:** o gate granular já avalia `VSCE_PAT` e `OVSX_PAT`, o VSIX já é anexado ao GitHub Release e o wizard de credenciais já valida os dois tokens — falta rodar o wizard com as credenciais reais e disparar o `ext-v*`.
 * **Acompanhar o host self-hosted não reconhecido:** o fallback avisa e aponta para `gitpr --init`; hosts com `github` no nome já parseiam. Um domínio arbitrário (`git.acme.com`) ainda depende de `scm.provider` no arquivo do projeto — comportamento documentado, não automático.
 * **Mais provedores:** OpenAI direto, provedores locais adicionais. **Item herdado, ainda aberto (M3 do roteiro).**
-* **Documentar a operação de release em `docs/`:** o padrão "bump muda só `src/updater.py`, e os docs ficam para trás" já apareceu em três releases seguidas (1.8.0 → 1.9.0 → 1.10.0) e a 1.10.1 mostra a etapa seguinte (bump staged, tag ainda inexistente); um checklist (ou um teste que rode no `release`) evitaria a quarta.
-* **Manter `origin/main` e as branches locais sincronizadas:** a `main` local está em `b221643` (merge do PR #347), atrás do `origin/main` = `8b03bc3` (PR #355); a `develop_natan` local está sincronizada com `origin/develop_natan` = `c0cce58`; `feat/issue-by-pr` local em `19eae54`.
+* **Documentar a operação de release em `docs/`:** o padrão "bump muda só `src/updater.py`, e os docs ficam para trás" já apareceu em três releases seguidas (1.8.0 → 1.9.0 → 1.10.0) e a 1.10.1 fechou o ciclo (bump `9132bf5`, PR #358, tag `v1.10.1`, PyPI), mas os docs de módulos só vieram depois, em `ee792aa`; um checklist (ou um teste que rode no `release`) evitaria a próxima defasagem.
+* **Manter `origin/main` e as branches locais sincronizadas:** a `main` local está em `b221643` (merge do PR #347), atrás do `origin/main` = `fd4d5d3` (PR #359); a `develop_natan` local está sincronizada com `origin/develop_natan` = `ee792aa`; `feat/issue-by-pr` local em `19eae54`; `origin/fix/pin-mcp-lt2` em `091ae5a` (não mesclada).
 
 ### ✅ Concluídos nesta janela (2026-12-26)
 
@@ -1037,6 +1094,8 @@ O **GitPR** é uma ferramenta de CLI (Command Line Interface) avançada para aut
 * ~~**Não havia link de sub-issue nativa do GitHub nem limpeza de Project boards**~~ 🆕 — `07e67fb`, `e765050`, `bb7c35b`, `db0b1c3` / issue #352, PRs #350/#351: `add_sub_issue(parent_repo=...)`, `parse_issue_url()`, `remove_issue_from_projects()` paginado e desacoplado com retry (`project_cleanup_delay` 2.5 s, até 2 passadas), opt-in `GITPR_ISSUE_SUBISSUE`/`issue.sub_issue_enabled`, `--parent N|#N|URL`, `--remove-from-projects`, `docs/sub-issues.*` em 5 idiomas e 38 cenários novos.
 * ~~**`ARCHITECTURE` e `skill-template` davam dívida de paridade**~~ 🆕 — reescrita/refresco do `ARCHITECTURE.*` (486 linhas, mesma assinatura nas 5 línguas), alinhamento de `mcp-integration.*`/`skill-template.*`/`gitpr-issue-option.*`, cercas YAML fechadas em `linter-regras-customizadas.*`, `_PARITY_EXCEPTIONS` de 7 → 5 e `TestDocsRelativeLinks`.
 * ~~**A seção `[1.10.1]` e o release local ainda não existiam**~~ 🆕 — relatório de tarefa `2026-12-26_bump_version_1_10_1`: bump `src/updater.py` → 1.10.1, `## [1.10.1] - 2026-12-26` no `CHANGELOG.md` (Features `c0cce58`, `db0b1c3`, `07e67fb`; Fixes `e765050`, `bb7c35b`; Docs `52a1f2d`) e artefato `.gitpr/reports/release/develop_natan_20261226091153_RELEASE.md`, staged sem tag.
+* ~~**A 1.10.1 estava preparada localmente, sem commit nem tag**~~ 🆕 — `9132bf5` ("chore: bump version to 1.10.1"), PR #358 (`fb8f1cc`) e tag `v1.10.1` em `fb8f1cc`: **1.10.1 publicada no PyPI**.
+* ~~**Os 5 tópicos novos de módulos e a reescrita do `review-pr` ainda não existiam**~~ 🆕 — `ee792aa` (27/12, PR #359 / `fd4d5d3`): `animated-spinner`, `sast-bridges`, `secret-scanning`, `smart-cache` e `testing-and-ci` em 5 idiomas, com links em `README`/`ARCHITECTURE`/`check-ci`/`version-markers`; em 28/12 (working tree), reescrita de [docs/review-pr](/docs/review-pr?lang=pt_br) ×5 e correções em docs vizinhos.
 
 ---
 
