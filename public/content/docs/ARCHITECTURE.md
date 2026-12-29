@@ -29,7 +29,7 @@ The main goal of GitPR is to eliminate repetitive work and guarantee a high qual
 * **📦 Cross-Repository Issue Transfer:** After creating an issue with `gitpr -is`, optionally opens a selector to transfer it to another repository on the same provider (GitHub and GitLab), enabled through `.gitpr/conf/gitpr.config.yml`.
 * **📌 Automatic Issue Closure (`--close-issue` / `--no-close-issue`):** Remembers the issue created by `gitpr -is` and offers to add `close #N` to the next Pull Request description, multi-forge, with an auditable registry per repository.
 * **🔧 Review Findings as Patches (`gitpr fix`):** Turns findings from the last code review into reviewable unified diffs, with safety classification (`safe`, `review_required`, `experimental`), dry run by default, `--all-safe` batching, `--force` validation and `--rollback <patch-id>`.
-* **🛰️ Remote Pull Request Review (`gitpr review-pr`):** Fetches and reviews an open pull request directly from the forge (GitHub, GitLab, Bitbucket, Azure DevOps) without checking out the branch locally, with optional `--post-comment`.
+* **🛰️ Remote Pull Request Review (`gitpr review-pr`):** Fetches and reviews an open pull request directly from the forge (GitHub, GitLab, Bitbucket) without checking out the branch locally, with optional `--post-comment`.
 * **🧩 Atomic Commit Split (`gitpr split`):** Reads uncommitted changes, groups hunks by intent using AI and proposes ordered atomic commits without touching working tree files; writes only with `--apply`.
 * **🚀 Release & Changelog (`gitpr release`):** Scans commits since the previous changelog section, classifies them by Conventional Commits, suggests a semantic version bump, writes the `CHANGELOG.md` section with AI summary, PR/commit links and contributors, and optionally publishes the release to the forge (`--publish`).
 * **🚦 Unified CI Check (`gitpr check`):** Consolidates linter, secret scanning, external bridges (Semgrep, Gitleaks, Bandit), optional AI review, risk scoring and baseline into one CI pipeline command, emitting **SARIF 2.1.0**, JSON or **JUnit XML** artifacts with deterministic exit codes.
@@ -480,6 +480,11 @@ Each feature has a dedicated guide in `docs/` (English canonical + `.pt_br` / `.
 * [tutorial/install-from-source.md](https://github.com/gitpr-cli/gitpr.git/blob/main/docs/tutorial/install-from-source.md) — Installing from source and unblocking the update gate
 * [providers-ia.md](/docs/providers-ia) — AI providers (Gemini, DeepSeek, Ollama)
 * [skill-template.md](/docs/skill-template) — Skills and templates system
+* [animated-spinner.md](/docs/animated-spinner) — Animated spinner and thinking words
+* [smart-cache.md](/docs/smart-cache) — Local MD5 prompt cache
+* [secret-scanning.md](/docs/secret-scanning) — Built-in secret scanning ruleset
+* [sast-bridges.md](/docs/sast-bridges) — SAST bridges (Semgrep, Gitleaks, Bandit)
+* [testing-and-ci.md](/docs/testing-and-ci) — Test suite and CI workflows
 
 Tutorials (Portuguese only):
 

@@ -121,3 +121,4 @@ version et ne réessaient jamais — le correctif n'arrive silencieusement jamai
 * [ARCHITECTURE.fr_fr.md](/docs/ARCHITECTURE?lang=fr) — §16 Marqueurs de Version
 * [hooks-versioning.fr_fr.md](/docs/hooks-versioning?lang=fr) — spécificités de `SCRIPTS_VERSION`
 * [linter-regras-customizadas.fr_fr.md](/docs/linter-regras-customizadas?lang=fr) — préréglages de linter et `--linter-setup`
+* [animated-spinner.fr_fr.md](/docs/animated-spinner?lang=fr) — marqueur `THINKING_WORDS_VERSION` et la ressource OTA des mots de réflexion
